@@ -512,6 +512,7 @@ img{max-width:100%;height:auto}
 }
 
 .prod-order{margin-top:.8rem;font-size:.82rem}.prod-order summary{cursor:pointer;list-style:none;background:#ffdf00;color:#222;font-weight:700;padding:.65rem;border-radius:7px;text-align:center}.prod-order summary::-webkit-details-marker{display:none}.prod-order a{display:block;padding:.6rem .3rem;color:#222;text-decoration:none;border-bottom:1px solid #eee}.prod-order a:hover{text-decoration:underline}
+.product-drag{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid var(--gray-light);background:#fff;color:var(--gray-mid);border-radius:7px;width:36px;min-height:44px;font-size:26px;flex-shrink:0}.product-drag:active{cursor:grabbing}.product-position{font-size:.75rem;color:var(--gray-mid)}.product-dragging{opacity:.45}.product-drop-target{outline:2px solid var(--blue);outline-offset:-2px;border-radius:8px}.product-sort-row button:disabled{opacity:.35;cursor:default}
 </style>
 </head>
 <body>
@@ -861,7 +862,7 @@ img{max-width:100%;height:auto}
       <!-- CARDÁPIO -->
       <div class="admin-sec" id="tab-cardapio">
         <p class="asec-label">Produtos do cardápio</p>
-        <div id="produtosList" class="ilist"></div>
+        <p style="font-size:.78rem;color:var(--gray-mid);margin-bottom:.6rem">Segure a alça ⠿ e arraste para mudar a ordem dos produtos. Ou use as setas.</p><div id="produtosList" class="ilist"></div>
         <button class="btn-add-item" onclick="openProductForm()">+ Novo produto</button>
         <div id="produtoForm" style="display:none">
           <hr class="divln">
@@ -1763,6 +1764,36 @@ function openProductForm(index=null){
 function closeProductForm(){productFormGeneration++;editingProductId=null;productPhotoRemoved=false;window._pImg=null;document.getElementById('produtoForm').style.display='none';}
 function removeProductPhoto(){productFormGeneration++;window._pImg=null;productPhotoRemoved=true;document.getElementById('pPrev').replaceChildren();document.querySelector('#produtoForm input[type=file]').value='';}
 function refreshProductList(){renderAdmin();renderProdutos(document.querySelector('.cat-item.active .cat-label')?.textContent||'Todos');}
+function moveProduct(from,to){
+  if(!Number.isInteger(from)||!Number.isInteger(to)||from===to||from<0||to<0||from>=S.produtos.length||to>=S.produtos.length)return;
+  const item=S.produtos.splice(from,1)[0];S.produtos.splice(to,0,item);
+  save();refreshProductList();toast('Ordem atualizada!');
+}
+function startProductDrag(e,from){
+  if(e.button!==0||!e.isPrimary)return;
+  const handle=e.currentTarget,list=document.getElementById('produtosList');
+  const rows=Array.from(list.querySelectorAll('.product-sort-row'));
+  if(rows.length<2)return;
+  e.preventDefault();handle.setPointerCapture(e.pointerId);
+  let to=from,lastY=e.clientY,frame=0,ended=false;
+  const source=rows[from];source.classList.add('product-dragging');
+  const scrollParent=(()=>{let el=list.parentElement;while(el){const st=getComputedStyle(el);if(/auto|scroll/.test(st.overflowY)&&el.scrollHeight>el.clientHeight)return el;el=el.parentElement;}return document.scrollingElement;})();
+  function mark(){
+    let nearest=0,distance=Infinity;
+    rows.forEach((row,i)=>{const rect=row.getBoundingClientRect();const delta=Math.abs(lastY-(rect.top+rect.height/2));if(delta<distance){distance=delta;nearest=i;}row.classList.remove('product-drop-target');});
+    to=nearest;if(to!==from)rows[to].classList.add('product-drop-target');
+  }
+  function tick(){
+    if(ended)return;
+    const rect=scrollParent===document.scrollingElement?{top:0,bottom:innerHeight}:scrollParent.getBoundingClientRect();
+    if(lastY<rect.top+45)scrollParent.scrollTop-=10;
+    else if(lastY>rect.bottom-45)scrollParent.scrollTop+=10;
+    mark();frame=requestAnimationFrame(tick);
+  }
+  function move(ev){if(ev.pointerId!==e.pointerId)return;lastY=ev.clientY;mark();}
+  function finish(ev){if(ev.pointerId!==e.pointerId||ended)return;ended=true;cancelAnimationFrame(frame);handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',finish);handle.removeEventListener('pointercancel',finish);handle.removeEventListener('lostpointercapture',finish);rows.forEach(row=>row.classList.remove('product-dragging','product-drop-target'));if(handle.hasPointerCapture(e.pointerId))handle.releasePointerCapture(e.pointerId);if(ev.type==='pointerup')moveProduct(from,to);}
+  handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);handle.addEventListener('lostpointercapture',finish);frame=requestAnimationFrame(tick);
+}
 function toggleProduct(index){
   const p=S.produtos[index];if(!p)return;p.hidden=p.hidden!==true;save();refreshProductList();toast(p.hidden?'Produto ocultado!':'Produto exibido!');
 }
@@ -1890,7 +1921,7 @@ function renderAdmin(){
 
   // Produtos list
   document.getElementById('produtosList').innerHTML=S.produtos.length
-    ?S.produtos.map((p,i)=>`<div class="irow" style="flex-wrap:wrap"><div class="irow-thumb">${p.img?`<img src="${faqEscape(p.img)}" alt="">`:'🍔'}</div><div class="irow-info"><div class="irow-name">${faqEscape(p.nome)}</div><div class="irow-meta">${faqEscape(p.cat)} · ${faqEscape(p.loja)} · ${p.hidden?'Oculto':'Ativo'}</div></div><div style="display:flex;gap:.4rem;flex-wrap:wrap"><button type="button" class="btn-add-item" onclick="openProductForm(${i})">Editar</button><button type="button" class="btn-add-item" onclick="toggleProduct(${i})">${p.hidden?'Exibir':'Ocultar'}</button><button type="button" class="btn-add-item" style="color:#b91c1c" onclick="deleteProduct(${i})">Excluir</button></div></div>`).join('')
+    ?S.produtos.map((p,i)=>`<div class="irow product-sort-row" data-product-index="${i}" style="flex-wrap:wrap"><button type="button" class="product-drag" aria-label="Arrastar produto ${i+1}" title="Segure e arraste" onpointerdown="startProductDrag(event,${i})">⠿</button><span class="product-position">${i+1}º</span><div class="irow-thumb">${p.img?`<img src="${faqEscape(p.img)}" alt="">`:'🍔'}</div><div class="irow-info"><div class="irow-name">${faqEscape(p.nome)}</div><div class="irow-meta">${faqEscape(p.cat)} · ${faqEscape(p.loja)} · ${p.hidden?'Oculto':'Ativo'}</div></div><div style="display:flex;gap:.4rem;flex-wrap:wrap"><button type="button" class="btn-add-item" aria-label="Subir produto" onclick="moveProduct(${i},${i-1})" ${i===0?'disabled':''}>↑</button><button type="button" class="btn-add-item" aria-label="Descer produto" onclick="moveProduct(${i},${i+1})" ${i===S.produtos.length-1?'disabled':''}>↓</button><button type="button" class="btn-add-item" onclick="openProductForm(${i})">Editar</button><button type="button" class="btn-add-item" onclick="toggleProduct(${i})">${p.hidden?'Exibir':'Ocultar'}</button><button type="button" class="btn-add-item" style="color:#b91c1c" onclick="deleteProduct(${i})">Excluir</button></div></div>`).join('')
     :'<p style="font-size:.8rem;color:var(--gray-mid);margin-bottom:.8rem">Nenhum produto.</p>';
 
   // Benefícios editor
