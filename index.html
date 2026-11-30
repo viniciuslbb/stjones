@@ -2,7 +2,16 @@
 <html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>St. Jones</title>
+<title>ST. JONES | Hamburgueria artesanal em Osasco, Vila Mariana e Tatuapé</title>
+<meta name="description" content="ST. JONES, hamburgueria artesanal em Osasco, Vila Mariana e Tatuapé. Conheça nossas lojas, cardápio e opções de pedido.">
+<link rel="canonical" href="https://stjones.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ST. JONES">
+<meta property="og:title" content="ST. JONES | Hamburgueria artesanal">
+<meta property="og:description" content="ST. JONES, hamburgueria artesanal em Osasco, Vila Mariana e Tatuapé. Conheça nossas lojas, cardápio e opções de pedido.">
+<meta property="og:url" content="https://stjones.com.br/">
+<meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://stjones.com.br/#marca","name":"ST. JONES","url":"https://stjones.com.br/"},{"@type":"Restaurant","@id":"https://stjones.com.br/#osasco","name":"ST. JONES Osasco","url":"https://stjones.com.br/","servesCuisine":"Hambúrguer artesanal","parentOrganization":{"@id":"https://stjones.com.br/#marca"},"address":{"@type":"PostalAddress","streetAddress":"Av. Pau Brasil, 264","addressLocality":"Osasco","addressRegion":"SP","postalCode":"06184-010","addressCountry":"BR"}},{"@type":"Restaurant","@id":"https://stjones.com.br/#vila-mariana","name":"ST. JONES Vila Mariana","url":"https://stjones.com.br/","servesCuisine":"Hambúrguer artesanal","parentOrganization":{"@id":"https://stjones.com.br/#marca"},"address":{"@type":"PostalAddress","streetAddress":"Rua França Pinto, 193","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"04016-031","addressCountry":"BR"}},{"@type":"Restaurant","@id":"https://stjones.com.br/#tatuape","name":"ST. JONES Tatuapé","url":"https://stjones.com.br/","servesCuisine":"Hambúrguer artesanal","parentOrganization":{"@id":"https://stjones.com.br/#marca"},"address":{"@type":"PostalAddress","streetAddress":"Rua Coelho Lisboa, 501","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"03323-040","addressCountry":"BR"}}]}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -874,7 +883,7 @@ img{max-width:100%;height:auto}
         <button class="btn-add-item" onclick="togForm(&#39;bannerForm&#39;)">+ Novo banner</button>
         <div id="bannerForm" style="display:none">
           <hr class="divln">
-          <div class="frow"><div class="fgroup"><label>Título</label><input type="text" id="bTitle" placeholder="Ex: Smash Clássico"></div><div class="fgroup"><label>Badge (NOVO, OFERTA…)</label><input type="text" id="bBadge" placeholder="NOVO"></div></div>
+          <div class="frow"><div class="fgroup"><label>Título</label><input type="text" id="bTitle" placeholder="Ex: Hambúrguer Clássico"></div><div class="fgroup"><label>Badge (NOVO, OFERTA…)</label><input type="text" id="bBadge" placeholder="NOVO"></div></div>
           <div class="frow full"><div class="fgroup"><label>Subtítulo</label><input type="text" id="bSub" placeholder="Só esta semana"></div></div>
           <div class="frow full"><div class="fgroup"><label>Imagem do banner</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;bPrev&#39;,&#39;_bImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou PNG · 600×400px</p></div><div id="bPrev"></div></div></div>
           <button class="btn-save" onclick="saveBanner()">Salvar banner</button>
@@ -888,7 +897,7 @@ img{max-width:100%;height:auto}
         <button class="btn-add-item" onclick="togForm(&#39;produtoForm&#39;)">+ Novo produto</button>
         <div id="produtoForm" style="display:none">
           <hr class="divln">
-          <div class="frow"><div class="fgroup"><label>Nome</label><input type="text" id="pNome" placeholder="Smash Clássico"></div><div class="fgroup"><label>Categoria</label><select id="pCat"><option>Smash Burgers</option><option>Chicken</option><option>Acompanhamentos</option><option>Combos</option><option>Sobremesas</option><option>Bebidas</option><option>Lançamentos</option></select></div></div>
+          <div class="frow"><div class="fgroup"><label>Nome</label><input type="text" id="pNome" placeholder="Hambúrguer Clássico"></div><div class="fgroup"><label>Categoria</label><select id="pCat"><option>Hambúrgueres</option><option>Chicken</option><option>Acompanhamentos</option><option>Combos</option><option>Sobremesas</option><option>Bebidas</option><option>Lançamentos</option></select></div></div>
           <div class="frow"><div class="fgroup"><label>Preço (R$)</label><input type="text" id="pPreco" placeholder="32,90"></div><div class="fgroup"><label>Loja</label><select id="pLoja"><option>Todas</option><option>Osasco</option><option>Vila Mariana</option><option>Tatuapé</option></select></div></div>
           <div class="frow full"><div class="fgroup"><label>Descrição</label><textarea id="pDesc" placeholder="Ingredientes e descrição"></textarea></div></div>
           <div class="frow full"><div class="fgroup"><label>Foto do produto</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;pPrev&#39;,&#39;_pImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou PNG · 600×600px</p></div><div id="pPrev"></div></div></div>
@@ -1009,7 +1018,7 @@ img{max-width:100%;height:auto}
         <div class="admin-subsection">
           <div class="admin-subsection-title"><span>A</span> Seção Sobre / Brand</div>
           <div class="frow"><div class="fgroup"><label>Título da seção</label><input type="text" id="brandTitle" placeholder="St. Jones"></div></div>
-          <div class="frow full"><div class="fgroup"><label>Descrição</label><textarea id="brandDesc" placeholder="Smash burgers artesanais..."></textarea></div></div>
+          <div class="frow full"><div class="fgroup"><label>Descrição</label><textarea id="brandDesc" placeholder="Hambúrgueres artesanais..."></textarea></div></div>
           <div class="frow full"><div class="fgroup"><label>Foto da seção sobre</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;brandPrev&#39;,&#39;_brandImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou PNG · aparece ao lado do texto</p></div><div id="brandPrev"></div></div></div>
           <button class="btn-save" onclick="saveBrand()">Salvar seção sobre</button>
         </div>
@@ -1546,7 +1555,7 @@ const DEF = {
   hero:{h:'Como você quer seu pedido hoje?',btn1:'Peça e Retire',btn2:'Delivery',bg:''},
   cats:[
     {id:1,name:'Todos',emoji:'🍔',img:''},
-    {id:2,name:'Smash Burgers',emoji:'🥩',img:''},
+    {id:2,name:'Hambúrgueres',emoji:'🥩',img:''},
     {id:3,name:'Chicken',emoji:'🍗',img:''},
     {id:4,name:'Acompanhamentos',emoji:'🍟',img:''},
     {id:5,name:'Combos',emoji:'🎁',img:''},
@@ -1563,7 +1572,7 @@ const DEF = {
     {id:3,emoji:'⭐',img:'',line1:'A experiência St. Jones',line2:'100% pensada para você!'}
   ],
   app:{title:'Peça pelo nosso delivery direto',desc:'Faça seu pedido e seja o primeiro a saber das novidades. Fique por dentro de todas as nossas ofertas!',img:''},
-  brand:{title:'St. Jones',desc:'Smash burgers artesanais com blend próprio de carnes selecionadas, pão brioche tostado na hora e molhos feitos dentro de casa. Três lojas em São Paulo — Osasco, Vila Mariana e Tatuapé.',img:''},
+  brand:{title:'St. Jones',desc:'Hambúrgueres artesanais com blend próprio de carnes selecionadas, pão brioche tostado na hora e molhos feitos dentro de casa. Três lojas em São Paulo — Osasco, Vila Mariana e Tatuapé.',img:''},
   cta:{text:'Registre-se e desfrute da experiência completa:',bold:'tenha acesso à ofertas e descontos exclusivos.',btn:'Registrar-se'},
   faqs:['Quais meios de pagamento a St. Jones aceita?','Como posso cancelar meu pedido?','Status do meu pedido','O meu pedido não chegou como esperado','Meu cartão foi rejeitado','Confirmação da compra?'],
   sociais:[
@@ -2444,7 +2453,7 @@ function openPopup(id){
     var text = document.getElementById('qs-text-display');
     if(tag) tag.textContent = d.tag || 'Nossa história';
     if(title) title.textContent = d.title || 'Quem Somos';
-    if(text) text.textContent = d.text || 'Somos a St. Jones, uma hamburgueria artesanal com paixão por smash burgers de qualidade.';
+    if(text) text.textContent = d.text || 'Somos a St. Jones, uma hamburgueria artesanal com paixão por hambúrgueres artesanais de qualidade.';
   }
   el.classList.add('open');
   document.body.style.overflow = 'hidden';
