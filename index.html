@@ -1443,42 +1443,42 @@ setInterval(checkLojas, 60 * 1000);
         <span>Quais meios de pagamento a St. Jones aceita?</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
-      <div class="faq-a" id="faq0">Para mais informações entre em contato com nossas lojas ou acesse nosso atendimento.</div>
+      <div class="faq-a" id="faq0">Nos pedidos pela 99Food, os meios de pagamento disponíveis aparecem na finalização do pedido. Para compras presenciais, consulte a unidade.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="togFaq(this,1)">
         <span>Como posso cancelar meu pedido?</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
-      <div class="faq-a" id="faq1">Para mais informações entre em contato com nossas lojas ou acesse nosso atendimento.</div>
+      <div class="faq-a" id="faq1">Abra o aplicativo da 99, acesse seu pedido na 99Food e procure a opção de cancelamento ou ajuda. A disponibilidade do cancelamento e de eventual reembolso depende da etapa do pedido e das condições da plataforma.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="togFaq(this,2)">
         <span>Status do meu pedido</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
-      <div class="faq-a" id="faq2">Para mais informações entre em contato com nossas lojas ou acesse nosso atendimento.</div>
+      <div class="faq-a" id="faq2">Acompanhe o andamento e a previsão de entrega diretamente nos detalhes do pedido no aplicativo da 99Food.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="togFaq(this,3)">
         <span>O meu pedido não chegou como esperado</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
-      <div class="faq-a" id="faq3">Para mais informações entre em contato com nossas lojas ou acesse nosso atendimento.</div>
+      <div class="faq-a" id="faq3">Sentimos muito! Se faltou algum item, houve um problema com o lanche ou o pedido não chegou, abra a seção de ajuda do pedido na 99Food e descreva o ocorrido. Guarde fotos e o número do pedido, se possível.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="togFaq(this,4)">
         <span>Meu cartão foi rejeitado</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
-      <div class="faq-a" id="faq4">Para mais informações entre em contato com nossas lojas ou acesse nosso atendimento.</div>
+      <div class="faq-a" id="faq4">Confira os dados do cartão, o limite disponível e a autorização do seu banco. Você também pode tentar outro meio de pagamento disponível no aplicativo. Se o problema continuar, procure o suporte da 99Food.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="togFaq(this,5)">
         <span>Confirmação da compra?</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
-      <div class="faq-a" id="faq5">Para mais informações entre em contato com nossas lojas ou acesse nosso atendimento.</div>
+      <div class="faq-a" id="faq5">Após finalizar seu pedido na 99Food, confira se ele aparece na lista de pedidos do aplicativo e acompanhe a confirmação. Se houver cobrança sem confirmação, procure a ajuda da plataforma.</div>
     </div></div>
   </div>
 </div>
@@ -1770,7 +1770,9 @@ function saveCta(){
 function addFaq(){S.faqs.push('Nova pergunta');renderFaqAdmin();}
 function saveFaq(){
   const inputs=document.querySelectorAll('[id^="faq-input-"]');
-  S.faqs=Array.from(inputs).map(i=>i.value.trim()).filter(Boolean);
+  const entries=Array.from(inputs).map(el=>{const i=el.id.replace('faq-input-','');return [el.value.trim(),document.getElementById('faq-answer-'+i)?.value.trim()||''];}).filter(e=>e[0]);
+  S.faqs=entries.map(e=>e[0]);
+  S.faqAnswers=Object.fromEntries(entries);
   save();toast('FAQ salvo!');buildFaq();
 }
 
@@ -1903,9 +1905,12 @@ function editCat(id){
 
 function renderFaqAdmin(){
   document.getElementById('faqAdmin').innerHTML=S.faqs.map((q,i)=>`
-    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem">
-      <input id="faq-input-${i}" type="text" value="${q}" style="flex:1;background:#fff;border:1.5px solid var(--gray-light);color:var(--black);padding:.55rem .85rem;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;border-radius:8px">
-      <button onclick="S.faqs.splice(${i},1);renderFaqAdmin()" style="background:none;border:1px solid var(--gray-light);color:var(--gray-mid);width:28px;height:28px;cursor:pointer;border-radius:6px;font-size:.8rem">✕</button>
+    <div style="margin-bottom:.8rem">
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem">
+        <input id="faq-input-${i}" type="text" value="${faqEscape(q)}" aria-label="Pergunta" style="flex:1;background:#fff;border:1.5px solid var(--gray-light);padding:.55rem .85rem;border-radius:8px">
+        <button onclick="S.faqs.splice(${i},1);renderFaqAdmin()" style="background:none;border:1px solid var(--gray-light);width:28px;height:28px;cursor:pointer;border-radius:6px">✕</button>
+      </div>
+      <textarea id="faq-answer-${i}" aria-label="Resposta" rows="3" style="width:100%;background:#fff;border:1.5px solid var(--gray-light);padding:.55rem .85rem;border-radius:8px;font:inherit">${faqEscape(faqAnswer(q))}</textarea>
     </div>`).join('');
 }
 
@@ -2016,20 +2021,28 @@ function applyCta(){
   if(cb&&S.cta.btn) cb.textContent=S.cta.btn;
 }
 
+const FAQ_DEFAULT_ANSWERS = {"Quais meios de pagamento a St. Jones aceita?":"Nos pedidos pela 99Food, os meios de pagamento disponíveis aparecem na finalização do pedido. Para compras presenciais, consulte a unidade.","Como posso cancelar meu pedido?":"Abra o aplicativo da 99, acesse seu pedido na 99Food e procure a opção de cancelamento ou ajuda. A disponibilidade do cancelamento e de eventual reembolso depende da etapa do pedido e das condições da plataforma.","Status do meu pedido":"Acompanhe o andamento e a previsão de entrega diretamente nos detalhes do pedido no aplicativo da 99Food.","O meu pedido não chegou como esperado":"Sentimos muito! Se faltou algum item, houve um problema com o lanche ou o pedido não chegou, abra a seção de ajuda do pedido na 99Food e descreva o ocorrido. Guarde fotos e o número do pedido, se possível.","Meu cartão foi rejeitado":"Confira os dados do cartão, o limite disponível e a autorização do seu banco. Você também pode tentar outro meio de pagamento disponível no aplicativo. Se o problema continuar, procure o suporte da 99Food.","Confirmação da compra?":"Após finalizar seu pedido na 99Food, confira se ele aparece na lista de pedidos do aplicativo e acompanhe a confirmação. Se houver cobrança sem confirmação, procure a ajuda da plataforma."};
+function faqAnswer(q){
+  const saved=S.faqAnswers && Object.prototype.hasOwnProperty.call(S.faqAnswers,q)?S.faqAnswers[q]:'';
+  return saved || FAQ_DEFAULT_ANSWERS[q] || 'Para dúvidas sobre seu pedido, consulte a seção de ajuda no aplicativo da 99Food.';
+}
+function faqEscape(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function buildFaq(){
   document.getElementById('faqList').innerHTML=S.faqs.map((q,i)=>`
     <div class="faq-item">
-      <button class="faq-q" onclick="togFaq(this,${i})">
-        <span>${q}</span>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq${i}" onclick="togFaq(this,${i})">
+        <span>${faqEscape(q)}</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <div class="faq-a" id="faq${i}">Para mais informações entre em contato com nossas lojas ou acesse nosso atendimento.</div>
+      <div class="faq-a" id="faq${i}">${faqEscape(faqAnswer(q))}</div>
     </div>`).join('');
 }
-
 function togFaq(btn,i){
-  btn.classList.toggle('open');
-  document.getElementById('faq'+i).classList.toggle('open');
+  const answer=document.getElementById('faq'+i);
+  if(!answer)return;
+  const open=answer.classList.toggle('open');
+  btn.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',String(open));
 }
 
 function prevLogoNav(e){
