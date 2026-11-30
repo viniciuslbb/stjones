@@ -514,6 +514,7 @@ img{max-width:100%;height:auto}
 .prod-order{margin-top:.8rem;font-size:.82rem}.prod-order summary{cursor:pointer;list-style:none;background:#ffdf00;color:#222;font-weight:700;padding:.65rem;border-radius:7px;text-align:center}.prod-order summary::-webkit-details-marker{display:none}.prod-order a{display:block;padding:.6rem .3rem;color:#222;text-decoration:none;border-bottom:1px solid #eee}.prod-order a:hover{text-decoration:underline}
 .product-drag{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid var(--gray-light);background:#fff;color:var(--gray-mid);border-radius:7px;width:36px;min-height:44px;font-size:26px;flex-shrink:0}.product-drag:active{cursor:grabbing}.product-position{font-size:.75rem;color:var(--gray-mid)}.product-dragging{opacity:.45}.product-drop-target{outline:2px solid var(--blue);outline-offset:-2px;border-radius:8px}.product-sort-row button:disabled{opacity:.35;cursor:default}
 .admin-product-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}.admin-product-filter{border:1px solid #ddd;border-radius:20px;padding:.5rem .75rem;background:#fff;color:#444;font:inherit;font-size:.8rem;cursor:pointer}.admin-product-filter.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
+.prod-sold-out .prod-img-w{position:relative}.prod-sold-out .prod-img-w img{opacity:.65}.prod-sold-out-tag{position:absolute;top:10px;right:10px;z-index:2;background:#b91c1c;color:white;padding:5px 10px;border-radius:6px;font-size:.75rem;font-weight:700}.prod-unavailable{margin-top:.6rem;padding:.55rem .7rem;border-radius:8px;background:#eee;color:#666;text-align:center;font-size:.8rem;font-weight:600}
 </style>
 </head>
 <body>
@@ -869,7 +870,7 @@ img{max-width:100%;height:auto}
           <hr class="divln">
           <div class="frow"><div class="fgroup"><label>Nome</label><input type="text" id="pNome" placeholder="Hambúrguer Clássico"></div><div class="fgroup"><label>Categoria</label><select id="pCat"><option>Hambúrgueres</option><option>Chicken</option><option>Acompanhamentos</option><option>Combos</option><option>Sobremesas</option><option>Bebidas</option><option>Lançamentos</option></select></div></div>
           <div class="frow"><div class="fgroup"><label>Preço (R$)</label><input type="text" id="pPreco" placeholder="32,90"></div><div class="fgroup"><label>Loja</label><select id="pLoja"><option>Todas</option><option>Osasco</option><option>Vila Mariana</option><option>Tatuapé</option></select></div></div>
-          <div class="frow full"><div class="fgroup"><label>Descrição</label><textarea id="pDesc" placeholder="Ingredientes e descrição"></textarea></div></div>
+          <div class="frow full"><div class="fgroup"><label>Descrição</label><textarea id="pDesc" placeholder="Ingredientes e descrição"></textarea></div></div><div class="visibility-row"><div><strong>Produto esgotado</strong><small>Continua no cardápio, com aviso de indisponibilidade.</small></div><label class="vis-switch"><input type="checkbox" id="pSoldOut" aria-label="Produto esgotado"><span class="vis-slider"></span></label></div>
           <div class="frow full"><div class="fgroup"><label>Foto do produto</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;pPrev&#39;,&#39;_pImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou PNG · 600×600px</p></div><div id="pPrev"></div><button type="button" class="btn-add-item" onclick="removeProductPhoto()">Remover foto</button></div></div>
           <div class="frow full"><div class="fgroup"><label>Link 99Food do produto: Osasco</label><input type="url" id="p99-osasco" placeholder="https://oia.99app.com/dlp9/..."></div></div>
 <div class="frow full"><div class="fgroup"><label>Link 99Food do produto: Vila Mariana</label><input type="url" id="p99-vilamariana" placeholder="https://oia.99app.com/dlp9/..."></div></div>
@@ -1750,7 +1751,7 @@ function openProductForm(index=null){
   window._pImg=null;
   const form=document.getElementById('produtoForm');
   const set=(k,v)=>{document.getElementById(k).value=v??'';};
-  set('pNome',p?.nome);set('pPreco',p?.preco);set('pDesc',p?.desc);
+  set('pNome',p?.nome);set('pPreco',p?.preco);set('pDesc',p?.desc);document.getElementById('pSoldOut').checked=p?.soldOut===true;
   const select=document.getElementById('pCat');
   const category=p?.cat||(adminProductCategory==='burgers'?'Hambúrgueres':adminProductGroups().find(g=>g.key===adminProductCategory)?.name||'Hambúrgueres');
   if(!Array.from(select.options).some(o=>o.value===category)){select.add(new Option(category,category));}
@@ -1796,7 +1797,7 @@ function renderAdminProducts(){
     const btn=document.createElement('button');btn.type='button';btn.className='admin-product-filter'+(g.key===adminProductCategory?' selected':'');btn.textContent=g.name+' ('+g.indices.length+')';btn.setAttribute('aria-pressed',String(g.key===adminProductCategory));btn.onclick=()=>{adminProductCategory=g.key;renderAdminProducts();};filters.append(btn);
   });
   const indices=groups.find(g=>g.key===adminProductCategory)?.indices||[];
-  list.innerHTML=indices.length?indices.map((i,pos)=>{const p=S.produtos[i];return `<div class="irow product-sort-row" data-product-index="${i}" style="flex-wrap:wrap"><button type="button" class="product-drag" aria-label="Arrastar produto ${pos+1}" title="Segure e arraste" onpointerdown="startProductDrag(event,${i})">⠿</button><span class="product-position">${pos+1}º</span><div class="irow-thumb">${p.img?`<img src="${faqEscape(p.img)}" alt="">`:'🍔'}</div><div class="irow-info"><div class="irow-name">${faqEscape(p.nome)}</div><div class="irow-meta">${faqEscape(p.cat)} · ${faqEscape(p.loja)} · ${p.hidden?'Oculto':'Ativo'}</div></div><div style="display:flex;gap:.4rem;flex-wrap:wrap"><button type="button" class="btn-add-item" aria-label="Subir produto" onclick="moveProduct(${i},${indices[pos-1]??i})" ${pos===0?'disabled':''}>↑</button><button type="button" class="btn-add-item" aria-label="Descer produto" onclick="moveProduct(${i},${indices[pos+1]??i})" ${pos===indices.length-1?'disabled':''}>↓</button><button type="button" class="btn-add-item" onclick="openProductForm(${i})">Editar</button><button type="button" class="btn-add-item" onclick="toggleProduct(${i})">${p.hidden?'Exibir':'Ocultar'}</button><button type="button" class="btn-add-item" style="color:#b91c1c" onclick="deleteProduct(${i})">Excluir</button></div></div>`;}).join(''):'<p style="font-size:.8rem;color:var(--gray-mid);padding:.8rem 0">Nenhum produto nesta categoria.</p>';
+  list.innerHTML=indices.length?indices.map((i,pos)=>{const p=S.produtos[i];return `<div class="irow product-sort-row" data-product-index="${i}" style="flex-wrap:wrap"><button type="button" class="product-drag" aria-label="Arrastar produto ${pos+1}" title="Segure e arraste" onpointerdown="startProductDrag(event,${i})">⠿</button><span class="product-position">${pos+1}º</span><div class="irow-thumb">${p.img?`<img src="${faqEscape(p.img)}" alt="">`:'🍔'}</div><div class="irow-info"><div class="irow-name">${faqEscape(p.nome)}</div><div class="irow-meta">${faqEscape(p.cat)} · ${faqEscape(p.loja)} · ${p.hidden?'Oculto':'Ativo'}${p.soldOut===true?' · Esgotado':''}</div></div><div style="display:flex;gap:.4rem;flex-wrap:wrap"><button type="button" class="btn-add-item" aria-label="Subir produto" onclick="moveProduct(${i},${indices[pos-1]??i})" ${pos===0?'disabled':''}>↑</button><button type="button" class="btn-add-item" aria-label="Descer produto" onclick="moveProduct(${i},${indices[pos+1]??i})" ${pos===indices.length-1?'disabled':''}>↓</button><button type="button" class="btn-add-item" onclick="openProductForm(${i})">Editar</button><button type="button" class="btn-add-item" onclick="toggleProduct(${i})">${p.hidden?'Exibir':'Ocultar'}</button><button type="button" class="btn-add-item" style="color:#b91c1c" onclick="deleteProduct(${i})">Excluir</button></div></div>`;}).join(''):'<p style="font-size:.8rem;color:var(--gray-mid);padding:.8rem 0">Nenhum produto nesta categoria.</p>';
 }
 function moveProduct(from,to){
   if(!Number.isInteger(from)||!Number.isInteger(to)||from===to||from<0||to<0||from>=S.produtos.length||to>=S.produtos.length)return;
@@ -1846,7 +1847,7 @@ function saveProduto(){
   const idx=editingProductId===null?-1:S.produtos.findIndex(p=>p.id===editingProductId);
   if(editingProductId!==null&&idx<0){toast('Produto não encontrado');return;}
   const old=idx<0?{}:S.produtos[idx];
-  const item={...old,id:idx<0?Date.now():old.id,nome:n,cat:get('pCat'),preco:get('pPreco'),loja:get('pLoja'),desc:get('pDesc'),img:window._pImg||(productPhotoRemoved?'':old.img||''),links99};
+  const item={...old,id:idx<0?Date.now():old.id,nome:n,cat:get('pCat'),preco:get('pPreco'),loja:get('pLoja'),desc:get('pDesc'),soldOut:document.getElementById('pSoldOut').checked,img:window._pImg||(productPhotoRemoved?'':old.img||''),links99};
   if(idx<0)S.produtos.push(item);else S.produtos[idx]=item;
   adminProductCategory=menuCategoryKey(item.cat);
   save();closeProductForm();refreshProductList();toast('Produto salvo!');
@@ -2095,6 +2096,7 @@ function menuLink(p,key){
   return {url:valid?direct:defaults[key],direct:valid};
 }
 function productOrderLinks(p){
+  if(p.soldOut===true)return '<div class="prod-unavailable" aria-disabled="true">Indisponível no momento</div>';
   const shops=[['osasco','Osasco'],['vilamariana','Vila Mariana'],['tatuape','Tatuapé']].filter(x=>!p.loja||p.loja==='Todas'||p.loja===x[1]);
   return '<details class="prod-order"><summary>Pedir na 99Food</summary>'+shops.map(([key,name])=>{const link=menuLink(p,key);return '<a href="'+faqEscape(link.url)+'" target="_blank" rel="noopener noreferrer">'+name+(link.direct?' · Pedir lanche':' · Ver cardápio')+'</a>';}).join('')+'</details>';
 }
@@ -2109,8 +2111,8 @@ function renderProdutos(cat='Todos'){
     return;
   }
   g.innerHTML=f.map(p=>`
-    <div class="prod-card">
-      <div class="prod-img-w">${p.img?`<img src="${p.img}" alt="${p.nome}">`:'🍔'}</div>
+    <div class="prod-card${p.soldOut===true?' prod-sold-out':''}">
+      <div class="prod-img-w">${p.soldOut===true?'<span class="prod-sold-out-tag">Esgotado</span>':''}${p.img?`<img src="${faqEscape(p.img)}" alt="${faqEscape(p.nome)}">`:'🍔'}</div>
       <div class="prod-info">
         <div class="prod-cat">${p.cat}</div>
         <div class="prod-name">${p.nome}</div>
