@@ -862,17 +862,17 @@ img{max-width:100%;height:auto}
       <div class="admin-sec" id="tab-cardapio">
         <p class="asec-label">Produtos do cardápio</p>
         <div id="produtosList" class="ilist"></div>
-        <button class="btn-add-item" onclick="togForm(&#39;produtoForm&#39;)">+ Novo produto</button>
+        <button class="btn-add-item" onclick="openProductForm()">+ Novo produto</button>
         <div id="produtoForm" style="display:none">
           <hr class="divln">
           <div class="frow"><div class="fgroup"><label>Nome</label><input type="text" id="pNome" placeholder="Hambúrguer Clássico"></div><div class="fgroup"><label>Categoria</label><select id="pCat"><option>Hambúrgueres</option><option>Chicken</option><option>Acompanhamentos</option><option>Combos</option><option>Sobremesas</option><option>Bebidas</option><option>Lançamentos</option></select></div></div>
           <div class="frow"><div class="fgroup"><label>Preço (R$)</label><input type="text" id="pPreco" placeholder="32,90"></div><div class="fgroup"><label>Loja</label><select id="pLoja"><option>Todas</option><option>Osasco</option><option>Vila Mariana</option><option>Tatuapé</option></select></div></div>
           <div class="frow full"><div class="fgroup"><label>Descrição</label><textarea id="pDesc" placeholder="Ingredientes e descrição"></textarea></div></div>
-          <div class="frow full"><div class="fgroup"><label>Foto do produto</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;pPrev&#39;,&#39;_pImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou PNG · 600×600px</p></div><div id="pPrev"></div></div></div>
+          <div class="frow full"><div class="fgroup"><label>Foto do produto</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;pPrev&#39;,&#39;_pImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou PNG · 600×600px</p></div><div id="pPrev"></div><button type="button" class="btn-add-item" onclick="removeProductPhoto()">Remover foto</button></div></div>
           <div class="frow full"><div class="fgroup"><label>Link 99Food do produto: Osasco</label><input type="url" id="p99-osasco" placeholder="https://oia.99app.com/dlp9/..."></div></div>
 <div class="frow full"><div class="fgroup"><label>Link 99Food do produto: Vila Mariana</label><input type="url" id="p99-vilamariana" placeholder="https://oia.99app.com/dlp9/..."></div></div>
 <div class="frow full"><div class="fgroup"><label>Link 99Food do produto: Tatuapé</label><input type="url" id="p99-tatuape" placeholder="https://oia.99app.com/dlp9/..."></div></div>
-          <button class="btn-save" onclick="saveProduto()">Salvar produto</button>
+          <button class="btn-save" id="pSaveBtn" onclick="saveProduto()">Salvar produto</button> <button type="button" class="btn-add-item" onclick="closeProductForm()">Cancelar</button>
         </div>
       </div>
 
@@ -1701,8 +1701,10 @@ function togForm(id){const f=document.getElementById(id);f.style.display=f.style
 
 function prevImg(e,prevId,imgKey){
   const f=e.target.files[0];if(!f)return;
+  const generation=imgKey==='_pImg'?productFormGeneration:null;
   const r=new FileReader();
   r.onload=ev=>{
+    if(imgKey==='_pImg'&&generation!==productFormGeneration)return;
     const d=document.getElementById(prevId);
     d.innerHTML=`<img src="${ev.target.result}" style="border-radius:8px;width:100%;max-height:75px;object-fit:cover;margin-top:.5rem">`;
     window[imgKey]=ev.target.result;
@@ -1734,10 +1736,52 @@ function saveBanner(){
   window._bImg=null;save();toast('Banner salvo!');document.getElementById('bannerForm').style.display='none';renderAdmin();
 }
 
+let editingProductId=null;
+let productPhotoRemoved=false;
+let productFormGeneration=0;
+function openProductForm(index=null){
+  const p=index===null?null:S.produtos[index];
+  if(index!==null&&!p)return;
+  editingProductId=p?p.id:null;
+  productPhotoRemoved=false;
+  productFormGeneration++;
+  window._pImg=null;
+  const form=document.getElementById('produtoForm');
+  const set=(k,v)=>{document.getElementById(k).value=v??'';};
+  set('pNome',p?.nome);set('pPreco',p?.preco);set('pDesc',p?.desc);
+  const select=document.getElementById('pCat');
+  const category=p?.cat||'Hambúrgueres';
+  if(!Array.from(select.options).some(o=>o.value===category)){select.add(new Option(category,category));}
+  set('pCat',category);set('pLoja',p?.loja||'Todas');
+  ['osasco','vilamariana','tatuape'].forEach(k=>set('p99-'+k,p?.links99?.[k]));
+  form.querySelector('input[type=file]').value='';
+  const prev=document.getElementById('pPrev');prev.replaceChildren();
+  if(p?.img){const im=document.createElement('img');im.src=p.img;im.alt='Foto atual';im.style.cssText='max-width:120px;max-height:100px;object-fit:contain;margin-top:.5rem';prev.append(im);}
+  document.getElementById('pSaveBtn').textContent=p?'Salvar alterações':'Salvar produto';
+  form.style.display='block';form.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeProductForm(){productFormGeneration++;editingProductId=null;productPhotoRemoved=false;window._pImg=null;document.getElementById('produtoForm').style.display='none';}
+function removeProductPhoto(){productFormGeneration++;window._pImg=null;productPhotoRemoved=true;document.getElementById('pPrev').replaceChildren();document.querySelector('#produtoForm input[type=file]').value='';}
+function refreshProductList(){renderAdmin();renderProdutos(document.querySelector('.cat-item.active .cat-label')?.textContent||'Todos');}
+function toggleProduct(index){
+  const p=S.produtos[index];if(!p)return;p.hidden=p.hidden!==true;save();refreshProductList();toast(p.hidden?'Produto ocultado!':'Produto exibido!');
+}
+function deleteProduct(index){
+  const p=S.produtos[index];if(!p||!confirm('Excluir '+p.nome+' do cardápio?'))return;
+  if(editingProductId===p.id)closeProductForm();
+  S.produtos.splice(index,1);save();refreshProductList();toast('Produto excluído!');
+}
 function saveProduto(){
-  const n=document.getElementById('pNome').value.trim();if(!n){toast('Digite o nome');return;}
-  S.produtos.push({id:Date.now(),nome:n,cat:document.getElementById('pCat').value,preco:document.getElementById('pPreco').value.trim(),loja:document.getElementById('pLoja').value,desc:document.getElementById('pDesc').value.trim(),img:window._pImg||'',links99:Object.fromEntries(['osasco','vilamariana','tatuape'].map(k=>[k,document.getElementById('p99-'+k).value.trim()]))});
-  window._pImg=null;['osasco','vilamariana','tatuape'].forEach(k=>document.getElementById('p99-'+k).value='');save();renderProdutos();toast('Produto salvo!');document.getElementById('produtoForm').style.display='none';renderAdmin();
+  const get=k=>document.getElementById(k).value.trim();
+  const n=get('pNome');if(!n){toast('Digite o nome');return;}
+  const links99=Object.fromEntries(['osasco','vilamariana','tatuape'].map(k=>[k,get('p99-'+k)]));
+  if(Object.values(links99).some(v=>v&&!/^https:\/\/oia\.99app\.com\/dlp9\/[A-Za-z0-9]+(?:\?[^\s]*)?$/.test(v))){toast('Confira os links da 99Food');return;}
+  const idx=editingProductId===null?-1:S.produtos.findIndex(p=>p.id===editingProductId);
+  if(editingProductId!==null&&idx<0){toast('Produto não encontrado');return;}
+  const old=idx<0?{}:S.produtos[idx];
+  const item={...old,id:idx<0?Date.now():old.id,nome:n,cat:get('pCat'),preco:get('pPreco'),loja:get('pLoja'),desc:get('pDesc'),img:window._pImg||(productPhotoRemoved?'':old.img||''),links99};
+  if(idx<0)S.produtos.push(item);else S.produtos[idx]=item;
+  save();closeProductForm();refreshProductList();toast('Produto salvo!');
 }
 
 function saveBenef(id){
@@ -1846,7 +1890,7 @@ function renderAdmin(){
 
   // Produtos list
   document.getElementById('produtosList').innerHTML=S.produtos.length
-    ?S.produtos.map(p=>`<div class="irow"><div class="irow-thumb">${p.img?`<img src="${p.img}">`:'🍔'}</div><div class="irow-info"><div class="irow-name">${p.nome}</div><div class="irow-meta">${p.cat} · R$ ${p.preco} · ${p.loja}</div></div><button class="irow-del" onclick="delItem('produtos',${p.id})">✕</button></div>`).join('')
+    ?S.produtos.map((p,i)=>`<div class="irow" style="flex-wrap:wrap"><div class="irow-thumb">${p.img?`<img src="${faqEscape(p.img)}" alt="">`:'🍔'}</div><div class="irow-info"><div class="irow-name">${faqEscape(p.nome)}</div><div class="irow-meta">${faqEscape(p.cat)} · ${faqEscape(p.loja)} · ${p.hidden?'Oculto':'Ativo'}</div></div><div style="display:flex;gap:.4rem;flex-wrap:wrap"><button type="button" class="btn-add-item" onclick="openProductForm(${i})">Editar</button><button type="button" class="btn-add-item" onclick="toggleProduct(${i})">${p.hidden?'Exibir':'Ocultar'}</button><button type="button" class="btn-add-item" style="color:#b91c1c" onclick="deleteProduct(${i})">Excluir</button></div></div>`).join('')
     :'<p style="font-size:.8rem;color:var(--gray-mid);margin-bottom:.8rem">Nenhum produto.</p>';
 
   // Benefícios editor
@@ -1977,14 +2021,10 @@ function filterCat(cat,btn){
   if(section){section.style.display='';section.scrollIntoView({behavior:'smooth',block:'nearest'});}
 }
 
-function menuProducts(){
-  const products=Array.isArray(S.produtos)?S.produtos:[];
-  if(products.some(p=>String(p.nome).trim().toLowerCase()==='bubby'))return products;
-  return [...products,{id:'bubby-preview',nome:'Bubby',cat:'Hambúrgueres',loja:'Todas',desc:'',preco:'',img:'',links99:{osasco:'https://oia.99app.com/dlp9/anMPcW'}}];
-}
+function menuProducts(){return (Array.isArray(S.produtos)?S.produtos:[]).filter(p=>p.hidden!==true);}
 function menuLink(p,key){
   const defaults={osasco:'https://oia.99app.com/dlp9/d2SqsU?area=BR',vilamariana:'https://oia.99app.com/dlp9/fTVDRQ?area=BR',tatuape:'https://oia.99app.com/dlp9/4lgV8X?area=BR'};
-  const direct=p.links99?.[key]||(key==='osasco'&&String(p.nome).trim().toLowerCase()==='bubby'?'https://oia.99app.com/dlp9/anMPcW':'');
+  const direct=p.links99?.[key]||'';
   const valid=typeof direct==='string'&&/^https:\/\/oia\.99app\.com\/dlp9\/[A-Za-z0-9]+(?:\?[^\s]*)?$/.test(direct);
   return {url:valid?direct:defaults[key],direct:valid};
 }
