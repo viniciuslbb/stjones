@@ -1084,6 +1084,14 @@ img{max-width:100%;height:auto}
     </button></div>
 </div>
 
+<!-- CARDÁPIO -->
+<div class="sec-wrapper" style="background:#fff;padding-top:1.5rem;padding-bottom:2rem" id="cardapio">
+  <div class="sec-inner">
+    <h2 class="sec-title" id="menuCategoryTitle" style="margin-bottom:1rem">Cardápio</h2>
+    <div class="prod-grid" id="prodGrid"><div class="prod-empty" onclick="openAdminLogin()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Adicionar produto</div></div>
+  </div>
+</div>
+
 <!-- BRAND / SOBRE -->
 <div class="sec-wrapper" style="background:#fff" id="sobre">
   <div class="sec-inner">
@@ -1121,14 +1129,6 @@ Osasco, Vila Mariana e Tatuapé.</p>
           
         </div>
       </div><div class="b3-empty" onclick="openAdminLogin()">+ Adicionar banner</div></div>
-  </div>
-</div>
-
-<!-- CARDÁPIO -->
-<div class="sec-wrapper" style="background:#fff;padding-top:1.5rem;padding-bottom:2rem" id="cardapio">
-  <div class="sec-inner">
-    <h2 class="sec-title" style="margin-bottom:1rem">Cardápio</h2>
-    <div class="prod-grid" id="prodGrid"><div class="prod-empty" onclick="openAdminLogin()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Adicionar produto</div></div>
   </div>
 </div>
 
@@ -1966,9 +1966,15 @@ function renderBanners(){
   ).join('');
 }
 
+function menuCategoryKey(cat){
+  const key=String(cat||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+  return ['burgers','burger','hamburgueres','hamburguer','smash burgers'].includes(key)?'burgers':key;
+}
 function filterCat(cat,btn){
-  document.querySelectorAll('.cat-item').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');renderProdutos(cat);
+  document.querySelectorAll('.cat-item').forEach(b=>b.classList.toggle('active',b===btn));
+  renderProdutos(cat);
+  const section=document.getElementById('cardapio');
+  if(section){section.style.display='';section.scrollIntoView({behavior:'smooth',block:'nearest'});}
 }
 
 function menuProducts(){
@@ -1989,9 +1995,11 @@ function productOrderLinks(p){
 function renderProdutos(cat='Todos'){
   const g=document.getElementById('prodGrid');
   const products=menuProducts();
-  const f=cat==='Todos'?products:products.filter(p=>p.cat===cat);
+  const key=menuCategoryKey(cat);
+  const f=key==='todos'?products:products.filter(p=>menuCategoryKey(p.cat)===key);
+  const title=document.getElementById('menuCategoryTitle');if(title)title.textContent=key==='todos'?'Cardápio':cat;
   if(!f.length){
-    g.innerHTML=`<div class="prod-empty" onclick="openAdminLogin()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Adicionar produto</div>`;
+    g.innerHTML='<p style="color:var(--gray-mid);padding:1rem 0;grid-column:1/-1">Em breve, mais produtos nesta categoria. Confira o cardápio completo na 99Food.</p>';
     return;
   }
   g.innerHTML=f.map(p=>`
