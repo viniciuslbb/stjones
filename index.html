@@ -1945,7 +1945,7 @@ function applyVisibility(){
   var ids={hero:'home',categorias:'catsBar',sobre:'sobre',banners:'promos',cardapio:'cardapio',beneficios:'beneficios-sec',franquia:'franquia-sec',lojas:'lojas',faq:'faq-sec',cta:'ctaStrip'};
   Object.keys(ids).forEach(function(key){
     var el=document.getElementById(ids[key]);
-    if(el)el.style.display=S.visibilidade[key]===false||(key==='cardapio'&&openedMenuCategory===null)?'none':'';
+    if(el)el.style.display=key==='cardapio'?(openedMenuCategory===null?'none':'block'):(S.visibilidade[key]===false?'none':'');
   });
 }
 
@@ -2100,9 +2100,8 @@ function filterCat(cat,btn){
   openedMenuCategory=closing?null:cat;
   document.querySelectorAll('.cat-item').forEach(b=>{const active=!closing&&b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
   if(!closing)renderProdutos(cat);
-  applyVisibility();
   const section=document.getElementById('cardapio');
-  if(!closing&&section&&section.style.display!=='none')section.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(section){section.style.display=closing?'none':'block';if(!closing)section.scrollIntoView({behavior:'smooth',block:'nearest'});}
 }
 
 function menuProducts(){return (Array.isArray(S.produtos)?S.produtos:[]).filter(p=>p.hidden!==true);}
