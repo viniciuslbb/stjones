@@ -12,3 +12,12 @@
 
 ## Informações atualizadas
 Consulte o site oficial para horários, disponibilidade, cardápio, preços e canais de pedido. As informações podem mudar.
+
+## Conteúdo oficial em HTML
+- https://stjones.com.br/blog/index.html
+- https://stjones.com.br/blog/osasco.html
+- https://stjones.com.br/blog/vila-mariana.html
+- https://stjones.com.br/blog/vegetarianos.html
+- https://stjones.com.br/blog/nossa-historia.html
+- https://stjones.com.br/blog/como-pedir.html
+- https://stjones.com.br/blog/cardapio.html
