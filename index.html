@@ -513,6 +513,7 @@ img{max-width:100%;height:auto}
 
 .prod-order{margin-top:.8rem;font-size:.82rem}.prod-order summary{cursor:pointer;list-style:none;background:#ffdf00;color:#222;font-weight:700;padding:.65rem;border-radius:7px;text-align:center}.prod-order summary::-webkit-details-marker{display:none}.prod-order a{display:block;padding:.6rem .3rem;color:#222;text-decoration:none;border-bottom:1px solid #eee}.prod-order a:hover{text-decoration:underline}
 .product-drag{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid var(--gray-light);background:#fff;color:var(--gray-mid);border-radius:7px;width:36px;min-height:44px;font-size:26px;flex-shrink:0}.product-drag:active{cursor:grabbing}.product-position{font-size:.75rem;color:var(--gray-mid)}.product-dragging{opacity:.45}.product-drop-target{outline:2px solid var(--blue);outline-offset:-2px;border-radius:8px}.product-sort-row button:disabled{opacity:.35;cursor:default}
+.admin-product-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}.admin-product-filter{border:1px solid #ddd;border-radius:20px;padding:.5rem .75rem;background:#fff;color:#444;font:inherit;font-size:.8rem;cursor:pointer}.admin-product-filter.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -862,7 +863,7 @@ img{max-width:100%;height:auto}
       <!-- CARDÁPIO -->
       <div class="admin-sec" id="tab-cardapio">
         <p class="asec-label">Produtos do cardápio</p>
-        <p style="font-size:.78rem;color:var(--gray-mid);margin-bottom:.6rem">Segure a alça ⠿ e arraste para mudar a ordem dos produtos. Ou use as setas.</p><button type="button" class="btn-add-item" onclick="importYouMCProducts()">Importar 19 produtos do YouMC</button><p style="font-size:.75rem;color:var(--gray-mid);margin:.5rem 0">Adiciona produtos que ainda não existem, sem substituir seus cadastros.</p><div id="produtosList" class="ilist"></div>
+        <p style="font-size:.78rem;color:var(--gray-mid);margin-bottom:.6rem">Segure a alça ⠿ e arraste para mudar a ordem dos produtos. Ou use as setas.</p><button type="button" class="btn-add-item" onclick="importYouMCProducts()">Importar 19 produtos do YouMC</button><p style="font-size:.75rem;color:var(--gray-mid);margin:.5rem 0">Adiciona produtos que ainda não existem, sem substituir seus cadastros.</p><div id="adminProductCategories" class="admin-product-filters" aria-label="Categorias de produtos"></div><div id="produtosList" class="ilist"></div>
         <button class="btn-add-item" onclick="openProductForm()">+ Novo produto</button>
         <div id="produtoForm" style="display:none">
           <hr class="divln">
@@ -1751,7 +1752,7 @@ function openProductForm(index=null){
   const set=(k,v)=>{document.getElementById(k).value=v??'';};
   set('pNome',p?.nome);set('pPreco',p?.preco);set('pDesc',p?.desc);
   const select=document.getElementById('pCat');
-  const category=p?.cat||'Hambúrgueres';
+  const category=p?.cat||(adminProductCategory==='burgers'?'Hambúrgueres':adminProductGroups().find(g=>g.key===adminProductCategory)?.name||'Hambúrgueres');
   if(!Array.from(select.options).some(o=>o.value===category)){select.add(new Option(category,category));}
   set('pCat',category);set('pLoja',p?.loja||'Todas');
   ['osasco','vilamariana','tatuape'].forEach(k=>set('p99-'+k,p?.links99?.[k]));
@@ -1776,9 +1777,32 @@ function importYouMCProducts(){
   pending.forEach(p=>{while(ids.has(id))id++;S.produtos.push({...p,id:id++,links99:{...p.links99}});});
   save();refreshProductList();toast(pending.length+' produtos importados!');
 }
+let adminProductCategory='burgers';
+function adminProductGroups(){
+  const groups=new Map();
+  const add=(name)=>{const key=menuCategoryKey(name);if(key&&key!=='todos'&&!groups.has(key))groups.set(key,{key,name:key==='burgers'?'Burgers':name,indices:[]});};
+  ['Burgers','Chicken','Acompanhamentos','Combos','Sobremesas','Bebidas','Lançamentos'].forEach(add);
+  (S.cats||[]).forEach(c=>add(c.name));
+  S.produtos.forEach((p,i)=>{add(p.cat||'Sem categoria');groups.get(menuCategoryKey(p.cat||'Sem categoria'))?.indices.push(i);});
+  return [...groups.values()];
+}
+function renderAdminProducts(){
+  const list=document.getElementById('produtosList');if(!list)return;
+  const groups=adminProductGroups();
+  if(!groups.some(g=>g.key===adminProductCategory))adminProductCategory=groups[0]?.key||'burgers';
+  const filters=document.getElementById('adminProductCategories');
+  filters.replaceChildren();
+  groups.forEach(g=>{
+    const btn=document.createElement('button');btn.type='button';btn.className='admin-product-filter'+(g.key===adminProductCategory?' selected':'');btn.textContent=g.name+' ('+g.indices.length+')';btn.setAttribute('aria-pressed',String(g.key===adminProductCategory));btn.onclick=()=>{adminProductCategory=g.key;renderAdminProducts();};filters.append(btn);
+  });
+  const indices=groups.find(g=>g.key===adminProductCategory)?.indices||[];
+  list.innerHTML=indices.length?indices.map((i,pos)=>{const p=S.produtos[i];return `<div class="irow product-sort-row" data-product-index="${i}" style="flex-wrap:wrap"><button type="button" class="product-drag" aria-label="Arrastar produto ${pos+1}" title="Segure e arraste" onpointerdown="startProductDrag(event,${i})">⠿</button><span class="product-position">${pos+1}º</span><div class="irow-thumb">${p.img?`<img src="${faqEscape(p.img)}" alt="">`:'🍔'}</div><div class="irow-info"><div class="irow-name">${faqEscape(p.nome)}</div><div class="irow-meta">${faqEscape(p.cat)} · ${faqEscape(p.loja)} · ${p.hidden?'Oculto':'Ativo'}</div></div><div style="display:flex;gap:.4rem;flex-wrap:wrap"><button type="button" class="btn-add-item" aria-label="Subir produto" onclick="moveProduct(${i},${indices[pos-1]??i})" ${pos===0?'disabled':''}>↑</button><button type="button" class="btn-add-item" aria-label="Descer produto" onclick="moveProduct(${i},${indices[pos+1]??i})" ${pos===indices.length-1?'disabled':''}>↓</button><button type="button" class="btn-add-item" onclick="openProductForm(${i})">Editar</button><button type="button" class="btn-add-item" onclick="toggleProduct(${i})">${p.hidden?'Exibir':'Ocultar'}</button><button type="button" class="btn-add-item" style="color:#b91c1c" onclick="deleteProduct(${i})">Excluir</button></div></div>`;}).join(''):'<p style="font-size:.8rem;color:var(--gray-mid);padding:.8rem 0">Nenhum produto nesta categoria.</p>';
+}
 function moveProduct(from,to){
   if(!Number.isInteger(from)||!Number.isInteger(to)||from===to||from<0||to<0||from>=S.produtos.length||to>=S.produtos.length)return;
-  const item=S.produtos.splice(from,1)[0];S.produtos.splice(to,0,item);
+  if(menuCategoryKey(S.produtos[from].cat)!==menuCategoryKey(S.produtos[to].cat))return;
+  const positions=S.produtos.map((p,i)=>menuCategoryKey(p.cat)===menuCategoryKey(S.produtos[from].cat)?i:-1).filter(i=>i>=0);
+  const group=positions.map(i=>S.produtos[i]);const item=group.splice(positions.indexOf(from),1)[0];group.splice(positions.indexOf(to),0,item);positions.forEach((i,j)=>S.produtos[i]=group[j]);
   save();refreshProductList();toast('Ordem atualizada!');
 }
 function startProductDrag(e,from){
@@ -1788,12 +1812,12 @@ function startProductDrag(e,from){
   if(rows.length<2)return;
   e.preventDefault();handle.setPointerCapture(e.pointerId);
   let to=from,lastY=e.clientY,frame=0,ended=false;
-  const source=rows[from];source.classList.add('product-dragging');
+  const source=rows.find(row=>Number(row.dataset.productIndex)===from);if(!source){handle.releasePointerCapture(e.pointerId);return;}source.classList.add('product-dragging');
   const scrollParent=(()=>{let el=list.parentElement;while(el){const st=getComputedStyle(el);if(/auto|scroll/.test(st.overflowY)&&el.scrollHeight>el.clientHeight)return el;el=el.parentElement;}return document.scrollingElement;})();
   function mark(){
     let nearest=0,distance=Infinity;
     rows.forEach((row,i)=>{const rect=row.getBoundingClientRect();const delta=Math.abs(lastY-(rect.top+rect.height/2));if(delta<distance){distance=delta;nearest=i;}row.classList.remove('product-drop-target');});
-    to=nearest;if(to!==from)rows[to].classList.add('product-drop-target');
+    to=Number(rows[nearest].dataset.productIndex);if(to!==from)rows[nearest].classList.add('product-drop-target');
   }
   function tick(){
     if(ended)return;
@@ -1824,6 +1848,7 @@ function saveProduto(){
   const old=idx<0?{}:S.produtos[idx];
   const item={...old,id:idx<0?Date.now():old.id,nome:n,cat:get('pCat'),preco:get('pPreco'),loja:get('pLoja'),desc:get('pDesc'),img:window._pImg||(productPhotoRemoved?'':old.img||''),links99};
   if(idx<0)S.produtos.push(item);else S.produtos[idx]=item;
+  adminProductCategory=menuCategoryKey(item.cat);
   save();closeProductForm();refreshProductList();toast('Produto salvo!');
 }
 
@@ -1932,9 +1957,7 @@ function renderAdmin(){
     :'<p style="font-size:.8rem;color:var(--gray-mid);margin-bottom:.8rem">Nenhum banner.</p>';
 
   // Produtos list
-  document.getElementById('produtosList').innerHTML=S.produtos.length
-    ?S.produtos.map((p,i)=>`<div class="irow product-sort-row" data-product-index="${i}" style="flex-wrap:wrap"><button type="button" class="product-drag" aria-label="Arrastar produto ${i+1}" title="Segure e arraste" onpointerdown="startProductDrag(event,${i})">⠿</button><span class="product-position">${i+1}º</span><div class="irow-thumb">${p.img?`<img src="${faqEscape(p.img)}" alt="">`:'🍔'}</div><div class="irow-info"><div class="irow-name">${faqEscape(p.nome)}</div><div class="irow-meta">${faqEscape(p.cat)} · ${faqEscape(p.loja)} · ${p.hidden?'Oculto':'Ativo'}</div></div><div style="display:flex;gap:.4rem;flex-wrap:wrap"><button type="button" class="btn-add-item" aria-label="Subir produto" onclick="moveProduct(${i},${i-1})" ${i===0?'disabled':''}>↑</button><button type="button" class="btn-add-item" aria-label="Descer produto" onclick="moveProduct(${i},${i+1})" ${i===S.produtos.length-1?'disabled':''}>↓</button><button type="button" class="btn-add-item" onclick="openProductForm(${i})">Editar</button><button type="button" class="btn-add-item" onclick="toggleProduct(${i})">${p.hidden?'Exibir':'Ocultar'}</button><button type="button" class="btn-add-item" style="color:#b91c1c" onclick="deleteProduct(${i})">Excluir</button></div></div>`).join('')
-    :'<p style="font-size:.8rem;color:var(--gray-mid);margin-bottom:.8rem">Nenhum produto.</p>';
+  renderAdminProducts();
 
   // Benefícios editor
   document.getElementById('benefList').innerHTML=S.beneficios.map(b=>`
