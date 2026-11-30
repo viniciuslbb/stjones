@@ -1,0 +1,46 @@
+name: IndexNow
+on:
+  deployment_status:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.production_environment == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate public site and submit sitemap
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+          host = 'stjones.com.br'
+          base = 'https://' + host
+          key = 'a8d4f3c92b6e4170ad853c19f2e746b5'
+          location = base + '/' + key + '.txt'
+          def read(url):
+              with urllib.request.urlopen(url, timeout=20) as response:
+                  if urllib.parse.urlsplit(response.geturl()).hostname != host:
+                      raise RuntimeError('Unexpected host: ' + response.geturl())
+                  return response.read()
+          if read(location).decode('utf-8').strip() != key:
+              raise RuntimeError('IndexNow key not verified')
+          root = ET.fromstring(read(base + '/sitemap.xml'))
+          urls = list(dict.fromkeys(node.text.strip() for node in root.findall('{*}url/{*}loc') if node.text))
+          if not urls or len(urls) > 10000:
+              raise RuntimeError('Invalid sitemap size')
+          for url in urls:
+              parsed = urllib.parse.urlsplit(url)
+              if parsed.scheme != 'https' or parsed.netloc != host:
+                  raise RuntimeError('Invalid sitemap URL: ' + url)
+          payload = json.dumps({'host':host,'key':key,'keyLocation':location,'urlList':urls}).encode()
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type':'application/json; charset=utf-8'}, method='POST')
+          with urllib.request.urlopen(request, timeout=30) as response:
+              print(f'IndexNow HTTP {response.status}; {len(urls)} URLs submitted')
+              if response.status not in (200,202):
+                  raise RuntimeError('Unexpected IndexNow response')
+          PY
