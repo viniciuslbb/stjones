@@ -725,23 +725,13 @@ img{max-width:100%;height:auto}
               <input type="text" id="l1-horario" value="Qua a Dom, 17h às 23h">
             </div>
           </div>
-          <div class="frow">
-            <div class="fgroup"><label>Abertura</label><input type="time" id="l1-abre" value="17:00" step="1800"></div>
-            <div class="fgroup"><label>Fechamento</label><input type="time" id="l1-fecha" value="23:00" step="1800"></div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>Dias abertos</label>
-              <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem" id="l1-dias">
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="1" id="l1-d1"> Seg</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="2" id="l1-d2"> Ter</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="3" id="l1-d3" checked=""> Qua</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="4" id="l1-d4" checked=""> Qui</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="5" id="l1-d5" checked=""> Sex</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="6" id="l1-d6" checked=""> Sáb</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="0" id="l1-d0" checked=""> Dom</label>
-              </div>
-            </div>
-          </div>
+          <div class="frow full"><div class="fgroup"><label>Horários por dia (fechamento menor que abertura indica madrugada seguinte)</label><div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d1" > Seg</label><input aria-label="Abertura Seg" type="time" id="l1-open1" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Seg" type="time" id="l1-close1" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d2" > Ter</label><input aria-label="Abertura Ter" type="time" id="l1-open2" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Ter" type="time" id="l1-close2" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d3" checked> Qua</label><input aria-label="Abertura Qua" type="time" id="l1-open3" value="17:00" step="60"><span>até</span><input aria-label="Fechamento Qua" type="time" id="l1-close3" value="23:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d4" checked> Qui</label><input aria-label="Abertura Qui" type="time" id="l1-open4" value="17:00" step="60"><span>até</span><input aria-label="Fechamento Qui" type="time" id="l1-close4" value="23:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d5" checked> Sex</label><input aria-label="Abertura Sex" type="time" id="l1-open5" value="17:00" step="60"><span>até</span><input aria-label="Fechamento Sex" type="time" id="l1-close5" value="23:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d6" checked> Sáb</label><input aria-label="Abertura Sáb" type="time" id="l1-open6" value="17:00" step="60"><span>até</span><input aria-label="Fechamento Sáb" type="time" id="l1-close6" value="23:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d0" checked> Dom</label><input aria-label="Abertura Dom" type="time" id="l1-open0" value="17:00" step="60"><span>até</span><input aria-label="Fechamento Dom" type="time" id="l1-close0" value="23:00" step="60"></div></div></div>
           <div class="frow full">
             <div class="fgroup"><label>Link de pedido</label>
               <input type="text" id="l1-link" value="https://oia.99app.com/dlp9/d2SqsU?area=BR">
@@ -768,26 +758,16 @@ img{max-width:100%;height:auto}
           </div>
           <div class="frow full">
             <div class="fgroup"><label>Horário (texto exibido)</label>
-              <input type="text" id="l2-horario" value="Seg a Ter 13h–22h · Qua a Dom 13h–3h30">
+              <input type="text" id="l2-horario" value="Seg 13h30–22h · Ter 14h–22h · Qua 13h20–2h40 · Qui 14h–3h · Sex 12h–2h · Sáb 14h–3h · Dom 17h15–22h">
             </div>
           </div>
-          <div class="frow">
-            <div class="fgroup"><label>Abertura</label><input type="time" id="l2-abre" value="13:00" step="1800"></div>
-            <div class="fgroup"><label>Fechamento</label><input type="time" id="l2-fecha" value="03:30" step="1800"></div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>Dias abertos</label>
-              <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem">
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="1" id="l2-d1" checked=""> Seg</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="2" id="l2-d2" checked=""> Ter</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="3" id="l2-d3" checked=""> Qua</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="4" id="l2-d4" checked=""> Qui</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="5" id="l2-d5" checked=""> Sex</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="6" id="l2-d6" checked=""> Sáb</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="0" id="l2-d0" checked=""> Dom</label>
-              </div>
-            </div>
-          </div>
+          <div class="frow full"><div class="fgroup"><label>Horários por dia (fechamento menor que abertura indica madrugada seguinte)</label><div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d1" checked> Seg</label><input aria-label="Abertura Seg" type="time" id="l2-open1" value="13:30" step="60"><span>até</span><input aria-label="Fechamento Seg" type="time" id="l2-close1" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d2" checked> Ter</label><input aria-label="Abertura Ter" type="time" id="l2-open2" value="14:00" step="60"><span>até</span><input aria-label="Fechamento Ter" type="time" id="l2-close2" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d3" checked> Qua</label><input aria-label="Abertura Qua" type="time" id="l2-open3" value="13:20" step="60"><span>até</span><input aria-label="Fechamento Qua" type="time" id="l2-close3" value="02:40" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d4" checked> Qui</label><input aria-label="Abertura Qui" type="time" id="l2-open4" value="14:00" step="60"><span>até</span><input aria-label="Fechamento Qui" type="time" id="l2-close4" value="03:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d5" checked> Sex</label><input aria-label="Abertura Sex" type="time" id="l2-open5" value="12:00" step="60"><span>até</span><input aria-label="Fechamento Sex" type="time" id="l2-close5" value="02:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d6" checked> Sáb</label><input aria-label="Abertura Sáb" type="time" id="l2-open6" value="14:00" step="60"><span>até</span><input aria-label="Fechamento Sáb" type="time" id="l2-close6" value="03:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d0" checked> Dom</label><input aria-label="Abertura Dom" type="time" id="l2-open0" value="17:15" step="60"><span>até</span><input aria-label="Fechamento Dom" type="time" id="l2-close0" value="22:00" step="60"></div></div></div>
           <div class="frow full">
             <div class="fgroup"><label>Link de pedido</label>
               <input type="text" id="l2-link" value="https://oia.99app.com/dlp9/fTVDRQ?area=BR">
@@ -817,23 +797,13 @@ img{max-width:100%;height:auto}
               <input type="text" id="l3-horario" value="Seg a Dom, 13h às 22h">
             </div>
           </div>
-          <div class="frow">
-            <div class="fgroup"><label>Abertura</label><input type="time" id="l3-abre" value="13:00" step="1800"></div>
-            <div class="fgroup"><label>Fechamento</label><input type="time" id="l3-fecha" value="22:00" step="1800"></div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>Dias abertos</label>
-              <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem">
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="1" id="l3-d1" checked=""> Seg</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="2" id="l3-d2" checked=""> Ter</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="3" id="l3-d3" checked=""> Qua</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="4" id="l3-d4" checked=""> Qui</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="5" id="l3-d5" checked=""> Sex</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="6" id="l3-d6" checked=""> Sáb</label>
-                <label style="display:flex;align-items:center;gap:.3rem;font-size:.78rem;cursor:pointer"><input type="checkbox" value="0" id="l3-d0" checked=""> Dom</label>
-              </div>
-            </div>
-          </div>
+          <div class="frow full"><div class="fgroup"><label>Horários por dia (fechamento menor que abertura indica madrugada seguinte)</label><div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d1" checked> Seg</label><input aria-label="Abertura Seg" type="time" id="l3-open1" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Seg" type="time" id="l3-close1" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d2" checked> Ter</label><input aria-label="Abertura Ter" type="time" id="l3-open2" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Ter" type="time" id="l3-close2" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d3" checked> Qua</label><input aria-label="Abertura Qua" type="time" id="l3-open3" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Qua" type="time" id="l3-close3" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d4" checked> Qui</label><input aria-label="Abertura Qui" type="time" id="l3-open4" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Qui" type="time" id="l3-close4" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d5" checked> Sex</label><input aria-label="Abertura Sex" type="time" id="l3-open5" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Sex" type="time" id="l3-close5" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d6" checked> Sáb</label><input aria-label="Abertura Sáb" type="time" id="l3-open6" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Sáb" type="time" id="l3-close6" value="22:00" step="60"></div>
+<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d0" checked> Dom</label><input aria-label="Abertura Dom" type="time" id="l3-open0" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Dom" type="time" id="l3-close0" value="22:00" step="60"></div></div></div>
           <div class="frow full">
             <div class="fgroup"><label>Link de pedido</label>
               <input type="text" id="l3-link" value="https://oia.99app.com/dlp9/4lgV8X?area=BR">
@@ -1317,7 +1287,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
           </div>
           <div data-nome="vilamariana" style="font-size:1rem;font-weight:700;color:var(--black);margin-bottom:.25rem">Vila Mariana</div>
           <div data-end="vilamariana" style="font-size:.78rem;color:var(--gray-mid);line-height:1.5;margin-bottom:.3rem">Rua França Pinto, 193<br>Vila Mariana — São Paulo/SP<br>CEP 04016-031</div>
-          <div style="font-size:.7rem;color:var(--gray-mid);margin-bottom:.9rem"><span style="font-weight:600;color:var(--black)">Horário:</span> <span data-horario="vilamariana">Seg a Ter 13h–22h · Qua a Dom 13h–3h30</span></div>
+          <div style="font-size:.7rem;color:var(--gray-mid);margin-bottom:.9rem"><span style="font-weight:600;color:var(--black)">Horário:</span> <span data-horario="vilamariana">Seg 13h30–22h · Ter 14h–22h · Qua 13h20–2h40 · Qui 14h–3h · Sex 12h–2h · Sáb 14h–3h · Dom 17h15–22h</span></div>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap">
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Franca+Pinto+193+Vila+Mariana+Sao+Paulo+SP" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;padding:.48rem 1rem;background:var(--blue);color:#fff;border-radius:6px;font-size:.72rem;font-weight:700;text-decoration:none;transition:background .2s" onmouseover="this.style.background=&#39;#0d5aa7&#39;" onmouseout="this.style.background=&#39;var(--blue)&#39;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
@@ -1389,6 +1359,26 @@ function timeForInput(value, fallback){
   return h + ':' + m;
 }
 
+function weeklySchedule(index, saved){
+  if(Array.isArray(saved?.weeklySchedule) && saved.weeklySchedule.length===7) return saved.weeklySchedule;
+  if(index===1) return [["17:15","22:00"],["13:30","22:00"],["14:00","22:00"],["13:20","02:40"],["14:00","03:00"],["12:00","02:00"],["14:00","03:00"]];
+  const d=index===0?{dias:[0,3,4,5,6],abre:'17:00',fecha:'23:00'}:{dias:[0,1,2,3,4,5,6],abre:'13:00',fecha:'22:00'};
+  const cfg=Object.assign({},d,saved||{});
+  return Array.from({length:7},(_,i)=>(Array.isArray(cfg.dias)?cfg.dias:d.dias).includes(i)?[timeForInput(cfg.abre,d.abre),timeForInput(cfg.fecha,d.fecha)]:null);
+}
+function weeklyLabel(s){
+  const names=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const fmt=t=>t.replace(/^0/,'').replace(':00','h').replace(':','h');
+  return [1,2,3,4,5,6,0].map(d=>names[d]+' '+(s[d]?fmt(s[d][0])+'–'+fmt(s[d][1]):'Fechado')).join(' · ');
+}
+function weeklyOpen(s,day,t){
+  const today=s[day], prev=s[(day+6)%7];
+  const mins=x=>timeToMinutes(x,0);
+  if(today){const a=mins(today[0]),b=mins(today[1]);if(a===b|| (b>a?t>=a&&t<b:t>=a))return true;}
+  if(prev){const a=mins(prev[0]),b=mins(prev[1]);if(b<a&&t<b)return true;}
+  return false;
+}
+
 function checkLojas(){
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Sao_Paulo',
@@ -1429,11 +1419,7 @@ function checkLojas(){
   ids.forEach((id,index)=>{
     const saved = S && S.lojas && S.lojas[index] ? S.lojas[index] : {};
     const cfg = Object.assign({}, defaults[index], saved);
-    const open = isOpen(
-      Array.isArray(cfg.dias) ? cfg.dias : defaults[index].dias,
-      timeToMinutes(cfg.abre, timeToMinutes(defaults[index].abre,0)),
-      timeToMinutes(cfg.fecha, timeToMinutes(defaults[index].fecha,0))
-    );
+    const open = weeklyOpen(weeklySchedule(index,saved),day,t);
     const el = document.getElementById('status-'+id);
     if(el) el.innerHTML = badge(open);
   });
@@ -2104,19 +2090,18 @@ function applyLogoFooter(){
 }
 
 function saveLoja(n){
-  const dias = [];
-  [0,1,2,3,4,5,6].forEach(d=>{
-    const el = document.getElementById('l'+n+'-d'+d);
-    if(el && el.checked) dias.push(d);
-  });
+  const weekly = Array.from({length:7},(_,d)=>document.getElementById('l'+n+'-d'+d).checked?[document.getElementById('l'+n+'-open'+d).value,document.getElementById('l'+n+'-close'+d).value]:null);
+  if(weekly.some(x=>x&&(!x[0]||!x[1]||x[0]===x[1]))){toast('Confira os horários de abertura e fechamento');return;}
+  const dias=weekly.map((x,i)=>x?i:-1).filter(i=>i>=0);
   S.lojas = S.lojas || [{},{},{}];
   S.lojas[n-1] = {
     nome: document.getElementById('l'+n+'-nome').value,
     plat: document.getElementById('l'+n+'-plat').value,
     end:  document.getElementById('l'+n+'-end').value,
-    horario: document.getElementById('l'+n+'-horario').value,
-    abre: document.getElementById('l'+n+'-abre').value,
-    fecha: document.getElementById('l'+n+'-fecha').value,
+    horario: weeklyLabel(weekly),
+    weeklySchedule: weekly,
+    abre: weekly.find(Boolean)?.[0] || '00:00',
+    fecha: weekly.find(Boolean)?.[1] || '00:00',
     dias: dias,
     link: document.getElementById('l'+n+'-link').value,
   };
@@ -2131,7 +2116,8 @@ function applyLojas(){
     const id = ids[i];
     // Update horario text
     const hEl = document.querySelector('[data-horario="'+id+'"]');
-    if(hEl) hEl.textContent = l.horario;
+    if(hEl) hEl.textContent = weeklyLabel(weeklySchedule(i,l));
+    const popup=document.querySelectorAll('.popup-loja-info')[i];if(popup){const br=popup.querySelector('br');if(br){while(br.nextSibling)br.nextSibling.remove();popup.append(document.createTextNode(weeklyLabel(weeklySchedule(i,l))));}}
     // Update endereco
     const eEl = document.querySelector('[data-end="'+id+'"]');
     if(eEl) eEl.innerHTML = l.end.replace('—','<br>');
@@ -2150,19 +2136,20 @@ function renderAdminLojas(){
   if(!S.lojas) return;
   const names = ['osasco','vilamariana','tatuape'];
   S.lojas.forEach((l,i)=>{
-    if(!l||!l.nome) return;
+    l=l||{};
     const n = i+1;
-    const set = (id,val)=>{const el=document.getElementById(id);if(el)el.value=val;};
+    const set = (id,val)=>{const el=document.getElementById(id);if(el && val!=null)el.value=val;};
     set('l'+n+'-nome', l.nome);
     set('l'+n+'-end', l.end);
-    set('l'+n+'-horario', l.horario);
-    set('l'+n+'-abre', timeForInput(l.abre, n===1?'17:00':'13:00'));
-    set('l'+n+'-fecha', timeForInput(l.fecha, n===1?'23:00':(n===2?'03:30':'22:00')));
+    const weekly=weeklySchedule(i,l);
+    set('l'+n+'-horario',weeklyLabel(weekly));
     set('l'+n+'-link', /^https:\/\/oia\.99app\.com\//.test(l.link || '') ? l.link : ["https://oia.99app.com/dlp9/d2SqsU?area=BR","https://oia.99app.com/dlp9/fTVDRQ?area=BR","https://oia.99app.com/dlp9/4lgV8X?area=BR"][i]);
     const sel=document.getElementById('l'+n+'-plat');if(sel)sel.value='99food';
     [0,1,2,3,4,5,6].forEach(d=>{
       const cb=document.getElementById('l'+n+'-d'+d);
-      if(cb) cb.checked = l.dias ? l.dias.includes(d) : true;
+      if(cb) cb.checked = !!weekly[d];
+      set('l'+n+'-open'+d,weekly[d]?.[0]||'13:00');
+      set('l'+n+'-close'+d,weekly[d]?.[1]||'22:00');
     });
   });
 }
@@ -2785,7 +2772,7 @@ function enviarFranquia(){
         <div class="popup-loja-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></div>
         <div>
           <div class="popup-loja-nome">Vila Mariana</div>
-          <div class="popup-loja-info">Rua França Pinto, 193 — Vila Mariana<br>Seg a Ter 13h–22h · Qua a Dom 13h–3h30</div>
+          <div class="popup-loja-info">Rua França Pinto, 193 — Vila Mariana<br>Seg 13h30–22h · Ter 14h–22h · Qua 13h20–2h40 · Qui 14h–3h · Sex 12h–2h · Sáb 14h–3h · Dom 17h15–22h</div>
           <div class="popup-loja-links">
             <a href="https://oia.99app.com/dlp9/fTVDRQ?area=BR" target="_blank" class="popup-loja-btn primary">Pedir agora</a>
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Franca+Pinto+193+Vila+Mariana+SP" target="_blank" class="popup-loja-btn">Como chegar</a>
