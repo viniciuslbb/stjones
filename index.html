@@ -148,7 +148,7 @@ body{background:var(--white);color:var(--black);font-family:"DM Sans",sans-serif
 .loja-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.09)}
 .loja-plat{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:.45rem}
 .loja-plat-logo{height:22px;width:auto;object-fit:contain;margin-bottom:.45rem;display:block}
-.loja-plat-logo.ifood{height:28px}
+.loja-plat-logo.food99{height:28px}
 .loja-nome{font-size:1.15rem;font-weight:700;margin-bottom:.3rem}
 .loja-desc{font-size:.8rem;color:var(--gray-mid)}
 .loja-cta{margin-top:.9rem;font-size:.78rem;color:var(--blue);font-weight:700}
@@ -711,8 +711,7 @@ img{max-width:100%;height:auto}
             <div class="fgroup"><label>Nome da loja</label><input type="text" id="l1-nome" value="Osasco"></div>
             <div class="fgroup"><label>Plataforma</label>
               <select id="l1-plat">
-                <option value="brendi">Brendi</option>
-                <option value="ifood">iFood</option>
+                <option value="99food" selected>99Food</option>
               </select>
             </div>
           </div>
@@ -745,7 +744,7 @@ img{max-width:100%;height:auto}
           </div>
           <div class="frow full">
             <div class="fgroup"><label>Link de pedido</label>
-              <input type="text" id="l1-link" value="https://pedido.brendi.com.br/stjones/?utm_source=Whatsapp">
+              <input type="text" id="l1-link" value="https://oia.99app.com/dlp9/d2SqsU?area=BR">
             </div>
           </div>
           <button class="btn-save" onclick="saveLoja(1)">Salvar Osasco</button>
@@ -758,8 +757,7 @@ img{max-width:100%;height:auto}
             <div class="fgroup"><label>Nome da loja</label><input type="text" id="l2-nome" value="Vila Mariana"></div>
             <div class="fgroup"><label>Plataforma</label>
               <select id="l2-plat">
-                <option value="brendi">Brendi</option>
-                <option value="ifood" selected="">iFood</option>
+                <option value="99food" selected>99Food</option>
               </select>
             </div>
           </div>
@@ -792,7 +790,7 @@ img{max-width:100%;height:auto}
           </div>
           <div class="frow full">
             <div class="fgroup"><label>Link de pedido</label>
-              <input type="text" id="l2-link" value="https://www.ifood.com.br/delivery/sao-paulo-sp/st-jones---vila-mariana-vila-mariana/d85c6320-9139-4357-a031-406b9fb445d5">
+              <input type="text" id="l2-link" value="https://oia.99app.com/dlp9/fTVDRQ?area=BR">
             </div>
           </div>
           <button class="btn-save" onclick="saveLoja(2)">Salvar Vila Mariana</button>
@@ -805,8 +803,7 @@ img{max-width:100%;height:auto}
             <div class="fgroup"><label>Nome da loja</label><input type="text" id="l3-nome" value="Tatuapé"></div>
             <div class="fgroup"><label>Plataforma</label>
               <select id="l3-plat">
-                <option value="brendi">Brendi</option>
-                <option value="ifood" selected="">iFood</option>
+                <option value="99food" selected>99Food</option>
               </select>
             </div>
           </div>
@@ -839,7 +836,7 @@ img{max-width:100%;height:auto}
           </div>
           <div class="frow full">
             <div class="fgroup"><label>Link de pedido</label>
-              <input type="text" id="l3-link" value="https://www.ifood.com.br/delivery/sao-paulo-sp/st-jones---tatuape-cidade-mae-do-ceu/2f19af38-f255-428f-b9ff-43940df78459">
+              <input type="text" id="l3-link" value="https://oia.99app.com/dlp9/4lgV8X?area=BR">
             </div>
           </div>
           <button class="btn-save" onclick="saveLoja(3)">Salvar Tatuapé</button>
@@ -1287,7 +1284,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
         </div>
         <div style="padding:1.1rem">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
-            <span style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#d46b00;background:rgba(212,107,0,.08);border:1px solid rgba(212,107,0,.18);padding:.18rem .55rem;border-radius:999px">● Brendi</span>
+            <span style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#292929;background:#ffdf00;border:1px solid #ffdf00;padding:.18rem .55rem;border-radius:999px">● 99Food</span>
             <span id="status-osasco" style="font-size:.65rem;font-weight:600;display:flex;align-items:center;gap:.3rem"><span style="width:7px;height:7px;border-radius:50%;background:#dc2626;flex-shrink:0;display:inline-block"></span><span style="color:#dc2626">Fechado</span></span>
           </div>
           <div data-nome="osasco" style="font-size:1rem;font-weight:700;color:var(--black);margin-bottom:.25rem">Osasco</div>
@@ -1298,7 +1295,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
               Como chegar
             </a>
-            <a href="https://pedido.brendi.com.br/stjones/?utm_source=Whatsapp" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;padding:.48rem 1rem;background:transparent;color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;font-size:.72rem;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.background=&#39;var(--blue)&#39;;this.style.color=&#39;#fff&#39;" onmouseout="this.style.background=&#39;transparent&#39;;this.style.color=&#39;var(--blue)&#39;">
+            <a href="https://oia.99app.com/dlp9/d2SqsU?area=BR" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;padding:.48rem 1rem;background:transparent;color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;font-size:.72rem;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.background=&#39;var(--blue)&#39;;this.style.color=&#39;#fff&#39;" onmouseout="this.style.background=&#39;transparent&#39;;this.style.color=&#39;var(--blue)&#39;">
               Pedir agora
             </a>
           </div>
@@ -1315,7 +1312,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
         </div>
         <div style="padding:1.1rem">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
-            <span style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#ea1d2c;background:rgba(234,29,44,.06);border:1px solid rgba(234,29,44,.18);padding:.18rem .55rem;border-radius:999px">● iFood</span>
+            <span style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#292929;background:#ffdf00;border:1px solid #ffdf00;padding:.18rem .55rem;border-radius:999px">● 99Food</span>
             <span id="status-vilamariana" style="font-size:.65rem;font-weight:600;display:flex;align-items:center;gap:.3rem"><span style="width:7px;height:7px;border-radius:50%;background:#dc2626;flex-shrink:0;display:inline-block"></span><span style="color:#dc2626">Fechado</span></span>
           </div>
           <div data-nome="vilamariana" style="font-size:1rem;font-weight:700;color:var(--black);margin-bottom:.25rem">Vila Mariana</div>
@@ -1326,7 +1323,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
               Como chegar
             </a>
-            <a href="https://www.ifood.com.br/delivery/sao-paulo-sp/st-jones---vila-mariana-vila-mariana/d85c6320-9139-4357-a031-406b9fb445d5" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;padding:.48rem 1rem;background:transparent;color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;font-size:.72rem;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.background=&#39;var(--blue)&#39;;this.style.color=&#39;#fff&#39;" onmouseout="this.style.background=&#39;transparent&#39;;this.style.color=&#39;var(--blue)&#39;">
+            <a href="https://oia.99app.com/dlp9/fTVDRQ?area=BR" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;padding:.48rem 1rem;background:transparent;color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;font-size:.72rem;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.background=&#39;var(--blue)&#39;;this.style.color=&#39;#fff&#39;" onmouseout="this.style.background=&#39;transparent&#39;;this.style.color=&#39;var(--blue)&#39;">
               Pedir agora
             </a>
           </div>
@@ -1343,7 +1340,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
         </div>
         <div style="padding:1.1rem">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
-            <span style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#ea1d2c;background:rgba(234,29,44,.06);border:1px solid rgba(234,29,44,.18);padding:.18rem .55rem;border-radius:999px">● iFood</span>
+            <span style="font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#292929;background:#ffdf00;border:1px solid #ffdf00;padding:.18rem .55rem;border-radius:999px">● 99Food</span>
             <span id="status-tatuape" style="font-size:.65rem;font-weight:600;display:flex;align-items:center;gap:.3rem"><span style="width:7px;height:7px;border-radius:50%;background:#dc2626;flex-shrink:0;display:inline-block"></span><span style="color:#dc2626">Fechado</span></span>
           </div>
           <div data-nome="tatuape" style="font-size:1rem;font-weight:700;color:var(--black);margin-bottom:.25rem">Tatuapé</div>
@@ -1354,7 +1351,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
               Como chegar
             </a>
-            <a href="https://www.ifood.com.br/delivery/sao-paulo-sp/st-jones---tatuape-cidade-mae-do-ceu/2f19af38-f255-428f-b9ff-43940df78459" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;padding:.48rem 1rem;background:transparent;color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;font-size:.72rem;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.background=&#39;var(--blue)&#39;;this.style.color=&#39;#fff&#39;" onmouseout="this.style.background=&#39;transparent&#39;;this.style.color=&#39;var(--blue)&#39;">
+            <a href="https://oia.99app.com/dlp9/4lgV8X?area=BR" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;padding:.48rem 1rem;background:transparent;color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;font-size:.72rem;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.background=&#39;var(--blue)&#39;;this.style.color=&#39;#fff&#39;" onmouseout="this.style.background=&#39;transparent&#39;;this.style.color=&#39;var(--blue)&#39;">
               Pedir agora
             </a>
           </div>
@@ -2143,7 +2140,7 @@ function applyLojas(){
     if(nEl) nEl.textContent = l.nome;
     // Update link
     const lEl = document.querySelector('[data-link="'+id+'"]');
-    if(lEl) lEl.href = l.link;
+    if(lEl) lEl.href = /^https:\/\/oia\.99app\.com\//.test(l.link || '') ? l.link : ["https://oia.99app.com/dlp9/d2SqsU?area=BR","https://oia.99app.com/dlp9/fTVDRQ?area=BR","https://oia.99app.com/dlp9/4lgV8X?area=BR"][i];
     // Recalc status
     checkLojas();
   });
@@ -2161,8 +2158,8 @@ function renderAdminLojas(){
     set('l'+n+'-horario', l.horario);
     set('l'+n+'-abre', timeForInput(l.abre, n===1?'17:00':'13:00'));
     set('l'+n+'-fecha', timeForInput(l.fecha, n===1?'23:00':(n===2?'03:30':'22:00')));
-    set('l'+n+'-link', l.link);
-    if(l.plat){const sel=document.getElementById('l'+n+'-plat');if(sel)sel.value=l.plat;}
+    set('l'+n+'-link', /^https:\/\/oia\.99app\.com\//.test(l.link || '') ? l.link : ["https://oia.99app.com/dlp9/d2SqsU?area=BR","https://oia.99app.com/dlp9/fTVDRQ?area=BR","https://oia.99app.com/dlp9/4lgV8X?area=BR"][i]);
+    const sel=document.getElementById('l'+n+'-plat');if(sel)sel.value='99food';
     [0,1,2,3,4,5,6].forEach(d=>{
       const cb=document.getElementById('l'+n+'-d'+d);
       if(cb) cb.checked = l.dias ? l.dias.includes(d) : true;
@@ -2779,7 +2776,7 @@ function enviarFranquia(){
           <div class="popup-loja-nome">Osasco</div>
           <div class="popup-loja-info">Av. Pau Brasil, 264 — Cidade das Flores<br>Qua a Dom, 17h às 23h</div>
           <div class="popup-loja-links">
-            <a href="https://pedido.brendi.com.br/stjones/?utm_source=Whatsapp" target="_blank" class="popup-loja-btn primary">Pedir agora</a>
+            <a href="https://oia.99app.com/dlp9/d2SqsU?area=BR" target="_blank" class="popup-loja-btn primary">Pedir agora</a>
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Av+Pau+Brasil+264+Osasco+SP" target="_blank" class="popup-loja-btn">Como chegar</a>
           </div>
         </div>
@@ -2790,7 +2787,7 @@ function enviarFranquia(){
           <div class="popup-loja-nome">Vila Mariana</div>
           <div class="popup-loja-info">Rua França Pinto, 193 — Vila Mariana<br>Seg a Ter 13h–22h · Qua a Dom 13h–3h30</div>
           <div class="popup-loja-links">
-            <a href="https://www.ifood.com.br/delivery/sao-paulo-sp/st-jones---vila-mariana-vila-mariana/d85c6320-9139-4357-a031-406b9fb445d5" target="_blank" class="popup-loja-btn primary">Pedir agora</a>
+            <a href="https://oia.99app.com/dlp9/fTVDRQ?area=BR" target="_blank" class="popup-loja-btn primary">Pedir agora</a>
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Franca+Pinto+193+Vila+Mariana+SP" target="_blank" class="popup-loja-btn">Como chegar</a>
           </div>
         </div>
@@ -2801,7 +2798,7 @@ function enviarFranquia(){
           <div class="popup-loja-nome">Tatuapé</div>
           <div class="popup-loja-info">Rua Coelho Lisboa, 501 — Cidade Mãe do Céu<br>Seg a Dom, 13h às 22h</div>
           <div class="popup-loja-links">
-            <a href="https://www.ifood.com.br/delivery/sao-paulo-sp/st-jones---tatuape-cidade-mae-do-ceu/2f19af38-f255-428f-b9ff-43940df78459" target="_blank" class="popup-loja-btn primary">Pedir agora</a>
+            <a href="https://oia.99app.com/dlp9/4lgV8X?area=BR" target="_blank" class="popup-loja-btn primary">Pedir agora</a>
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Coelho+Lisboa+501+Tatuape+SP" target="_blank" class="popup-loja-btn">Como chegar</a>
           </div>
         </div>
