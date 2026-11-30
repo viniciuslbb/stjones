@@ -528,7 +528,18 @@ img{max-width:100%;height:auto}
 /* Teste visual: logo do cabeçalho em fundo branco */
 .topnav #navLogoImg{width:80px;height:80px;box-sizing:border-box;padding:2px;background:#fff;border-radius:15px;object-fit:contain;flex-shrink:0}
 @media(max-width:768px){.topnav #navLogoImg{width:56px;height:56px;padding:1px;border-radius:11px}}
-.brand-reputation{background:#fafafa;text-align:center;padding:24px 16px;margin:0 auto;color:#20252a}.brand-reputation-stars{color:#c58b08;font-size:25px;letter-spacing:4px;line-height:1.2}.brand-reputation-score{font-size:23px;font-weight:800;margin:5px 0 0}.brand-reputation-count{font-size:16px;font-weight:700;margin:2px 0}.brand-reputation-source{font-size:12px;color:#686868;max-width:550px;margin:8px auto 0;line-height:1.5}
+.brand-reputation{background:#fafafa;text-align:center;padding:14px 12px;margin:0 auto;color:#20252a}
+.brand-reputation-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:700px;margin:0 auto;align-items:stretch}
+.brand-reputation-item{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 10px;gap:3px}
+.brand-reputation-award{border-left:1px solid #dedede}
+.brand-reputation-stars{color:#c58b08;font-size:19px;letter-spacing:2px;line-height:1.2}
+.brand-reputation-score{font-size:20px;font-weight:800;margin:0;line-height:1.2}
+.brand-reputation-count{font-size:13px;font-weight:700;margin:0;line-height:1.25}
+.brand-reputation-source{font-size:11px;color:#686868;margin:0;line-height:1.35}
+.brand-reputation-trophy{color:#c58b08;flex-shrink:0}
+.brand-reputation-award-title{font-size:13px;font-weight:750;line-height:1.25;margin:0;max-width:210px}
+.brand-reputation-link{font-size:11px;color:inherit;text-decoration:underline;line-height:1.35}
+@media(min-width:768px){.brand-reputation{padding:18px 16px}.brand-reputation-item{padding:4px 24px}.brand-reputation-award-title{font-size:15px}.brand-reputation-count{font-size:15px}.brand-reputation-source,.brand-reputation-link{font-size:12px}}
 </style>
 </head>
 <body>
@@ -1109,11 +1120,21 @@ img{max-width:100%;height:auto}
   </div>
 </div>
 
-<section class="brand-reputation" aria-label="Avaliações da ST. JONES">
-  <div class="brand-reputation-stars" aria-hidden="true">★★★★★</div>
-  <p class="brand-reputation-score">4,9 de 5 estrelas</p>
-  <p class="brand-reputation-count">Mais de 50 mil avaliações</p>
-  <p class="brand-reputation-source">Histórico de avaliações nas plataformas iFood, 99Food e Keeta.</p><div style="margin:1.25rem auto 0;padding-top:1rem;border-top:1px solid #ddd;max-width:480px"><p style="font-weight:700;margin:0">🏆 Eleita a melhor hamburgueria de Osasco pelo voto popular</p><p style="font-size:.85rem;margin:.35rem 0">Melhores do Ano 2022/2023 · 1º lugar na categoria Hamburgueria</p><a style="font-size:.85rem;text-decoration:underline;color:inherit" href="/blog/melhor-hamburgueria-osasco.html">Conheça essa conquista</a></div>
+<section class="brand-reputation" aria-label="Avaliações e reconhecimento da ST. JONES">
+  <div class="brand-reputation-inner">
+    <div class="brand-reputation-item">
+      <div class="brand-reputation-stars" aria-hidden="true">★★★★★</div>
+      <p class="brand-reputation-score">4,9 de 5</p>
+      <p class="brand-reputation-count">+50 mil avaliações</p>
+      <p class="brand-reputation-source">iFood, 99Food e Keeta</p>
+    </div>
+    <div class="brand-reputation-item brand-reputation-award">
+      <svg class="brand-reputation-trophy" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 3h10v7a5 5 0 0 1-10 0V3ZM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4"/></svg>
+      <p class="brand-reputation-award-title">Melhor hamburgueria de Osasco</p>
+      <p class="brand-reputation-source">Voto popular 2022/2023 · 1º lugar</p>
+      <a class="brand-reputation-link" href="/blog/melhor-hamburgueria-osasco.html">Conheça a conquista</a>
+    </div>
+  </div>
 </section>
 
 <!-- BRAND / SOBRE -->
