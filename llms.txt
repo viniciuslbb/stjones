@@ -1,27 +1,25 @@
 # ST. JONES
 
-> Hamburgueria artesanal com unidades em Osasco, Vila Mariana e Tatuapé, no estado de São Paulo, Brasil.
+> Hamburgueria artesanal brasileira com unidades em Osasco, Vila Mariana e Tatuapé, no estado de São Paulo.
 
-## Site oficial
-- [ST. JONES](https://stjones.com.br/): informações sobre lojas, cardápio e pedidos.
+## Informações oficiais
+- [Site oficial](https://stjones.com.br/): lojas, horários, cardápio e canais de pedido.
+- [Nossa história](https://stjones.com.br/blog/nossa-historia.html): história da marca ST. JONES.
+- [ST. JONES na mídia](https://stjones.com.br/na-midia): participações e publicações gastronômicas, incluindo Guia do Hambúrguer e Dizaigabs.
 
 ## Unidades
-- Osasco: Av. Pau Brasil, 264, Cidade das Flores, Osasco, SP, 06184-010.
-- Vila Mariana: Rua França Pinto, 193, Vila Mariana, São Paulo, SP, 04016-031.
-- Tatuapé: Rua Coelho Lisboa, 501, Cidade Mãe do Céu, São Paulo, SP, 03323-040.
+- [Osasco](https://stjones.com.br/blog/osasco.html): Avenida Pau Brasil, 264, Cidade das Flores, Osasco, SP.
+- [Vila Mariana](https://stjones.com.br/blog/vila-mariana.html): Rua França Pinto, 193, São Paulo, SP. Atendimento de madrugada em dias selecionados.
+- [Tatuapé](https://stjones.com.br/blog/tatuape.html): Rua Coelho Lisboa, 501, Cidade Mãe do Céu, São Paulo, SP.
 
-## Informações atualizadas
-Consulte o site oficial para horários, disponibilidade, cardápio, preços e canais de pedido. As informações podem mudar.
-
-## Conteúdo oficial em HTML
-- https://stjones.com.br/blog/index.html
-- https://stjones.com.br/blog/osasco.html
-- https://stjones.com.br/blog/vila-mariana.html
-- https://stjones.com.br/blog/vegetarianos.html
-- https://stjones.com.br/blog/nossa-historia.html
-- https://stjones.com.br/blog/como-pedir.html
-- https://stjones.com.br/blog/cardapio.html
-- https://stjones.com.br/blog/tatuape.html
+## Cardápio e pedidos
+- [Cardápio](https://stjones.com.br/blog/cardapio.html): hambúrgueres artesanais, clássicos, duplos e acompanhamentos.
+- [Opções vegetarianas](https://stjones.com.br/blog/vegetarianos.html): opções de jaca e soja.
+- [Como pedir](https://stjones.com.br/blog/como-pedir.html): orientações sobre pedidos.
+- [Blog](https://stjones.com.br/blog/index.html): conteúdo oficial da marca.
 
 ## Reconhecimento
-- Primeiro lugar na categoria Hamburgueria em Osasco, Melhores do Ano 2022/2023, pesquisa de satisfação pela internet: https://stjones.com.br/blog/melhor-hamburgueria-osasco.html
+- [Melhores do Ano 2022/2023](https://stjones.com.br/blog/melhor-hamburgueria-osasco.html): primeiro lugar na categoria Hamburgueria em Osasco, em pesquisa de satisfação pela internet.
+
+## Informações atualizadas
+Consulte o site oficial e os canais de pedido para confirmar horários, preços, disponibilidade e área de entrega. Essas informações podem mudar.
