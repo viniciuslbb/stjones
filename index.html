@@ -555,15 +555,15 @@ img{max-width:100%;height:auto}
     </button>
   </div>
   <nav class="drawer-nav">
-    <a href="file:///C:/Users/User/Downloads/index_8.html#cardapio" class="d-link" onclick="closeDrawer()">
+    <a href="#cardapio" class="d-link" onclick="closeDrawer()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
       Cardápio
     </a>
-    <a href="file:///C:/Users/User/Downloads/index_8.html#lojas" class="d-link" onclick="closeDrawer()">
+    <a href="#lojas" class="d-link" onclick="closeDrawer()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
       Nossas Lojas
     </a>
-    <a href="file:///C:/Users/User/Downloads/index_8.html#sobre" class="d-link" onclick="closeDrawer()">
+    <a href="#sobre" class="d-link" onclick="closeDrawer()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>
       Sobre
     </a>
@@ -1084,15 +1084,15 @@ setInterval(checkLojas, 60 * 1000);
 <footer class="site-footer">
   <div class="footer-top">
     <div>
-      <img class="footer-logo-img" src="./index_files/1777796659229-5r4hliuklzi.png" alt="St. Jones">
+      <img loading="lazy" decoding="async" class="footer-logo-img" src="./index_files/1777796659229-5r4hliuklzi.png" alt="St. Jones">
 
     </div>
     <div class="fcol">
       <p class="fcol-title" style="cursor:pointer" onclick="openPopup(&#39;popupQuemSomos&#39;)">Quem Somos</p>
       <ul>
-        <li><a href="file:///C:/Users/User/Downloads/index_8.html#" onclick="openPopup(&#39;popupRestaurantes&#39;);return false">Restaurantes</a></li>
-        <li><a href="file:///C:/Users/User/Downloads/index_8.html#" onclick="openPopup(&#39;popupQuemSomos&#39;);return false">Institucional</a></li>
-        <li><a href="file:///C:/Users/User/Downloads/index_8.html#" onclick="openFranquiasModal();return false">Franquias</a></li>
+        <li><a href="#" onclick="openPopup(&#39;popupRestaurantes&#39;);return false">Restaurantes</a></li>
+        <li><a href="#" onclick="openPopup(&#39;popupQuemSomos&#39;);return false">Institucional</a></li>
+        <li><a href="#" onclick="openFranquiasModal();return false">Franquias</a></li>
         <li><a href="file:///C:/Users/User/Downloads/index_8.html#">Trabalhe Conosco</a></li>
         <li><a href="file:///C:/Users/User/Downloads/index_8.html#">Privacidade</a></li>
       </ul>
@@ -1105,10 +1105,10 @@ setInterval(checkLojas, 60 * 1000);
         <li><a href="/blog/vila-mariana.html">Hamburgueria na Vila Mariana</a></li>
         <li><a href="/blog/tatuape.html">Hamburgueria no Tatuapé</a></li>
         <li><a href="/blog/cardapio.html">Conheça nossos burgers</a></li>
-        <li><a href="file:///C:/Users/User/Downloads/index_8.html#lojas">Nossas Lojas</a></li>
-        <li><a href="file:///C:/Users/User/Downloads/index_8.html#cardapio">Cardápio</a></li>
-        <li><a href="file:///C:/Users/User/Downloads/index_8.html#promos">Promoções</a></li>
-        <li><a href="file:///C:/Users/User/Downloads/index_8.html#" onclick="openPopup(&#39;popupContato&#39;);return false">Contato</a></li>
+        <li><a href="#lojas">Nossas Lojas</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#promos">Promoções</a></li>
+        <li><a href="#" onclick="openPopup(&#39;popupContato&#39;);return false">Contato</a></li>
       </ul>
     </div>
     <div class="fcol">
@@ -1682,7 +1682,7 @@ function renderBeneficios(){
   document.getElementById('benefGrid').innerHTML=S.beneficios.map(b=>`
     <div class="benef-item">
       <div class="benef-icon-wrap" >
-        ${b.img?`<img src="${b.img}" alt="${b.line1}">`:`<span>${b.emoji}</span>`}
+        ${b.img?`<img loading="lazy" decoding="async" src="${b.img}" alt="${b.line1}">`:`<span>${b.emoji}</span>`}
       </div>
       <p class="benef-text">${b.line1}<strong>${b.line2}</strong></p>
     </div>`).join('');
@@ -2010,7 +2010,7 @@ function applySociais(){
   var markup = visiveis.map(function(s){
     var label = s.name.substring(0,2).toLowerCase();
     var inner = s.icon
-      ? '<img src="'+s.icon+'" style="width:18px;height:18px;object-fit:contain">'
+      ? '<img src="'+s.icon+'" alt="" style="width:18px;height:18px;object-fit:contain">'
       : label;
     return '<a href="'+(s.url||'#')+'" target="_blank" class="soc-btn" title="'+s.name+'">'+inner+'</a>';
   }).join('');
