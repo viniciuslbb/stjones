@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#1a73c8">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://tdlkqcxrgqplijukblvr.supabase.co">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--blue:#1a73c8;--blue-dark:#0d5aa7;--white:#fff;--offwhite:#f5f5f5;--gray:#3d3d3d;--gray-mid:#6b6b6b;--gray-light:#e8e8e8;--yellow:#ffbc0d;--black:#292929}
@@ -1175,7 +1175,7 @@ let _editCatId=null;
 const SUPABASE_URL = 'https://tdlkqcxrgqplijukblvr.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRkbGtxY3hyZ3FwbGlqdWtibHZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3NzQxMzUsImV4cCI6MjA5MzM1MDEzNX0.FkPxsdxk87ZjVYpF-mwPQMlyDAaUnnvfswfe9c87kwI';
 const SUPABASE_BUCKET = 'site-images';
-const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const supabaseClient = null; // Public page is read-only.
 let _syncTimer = null;
 let _syncing = false;
 
@@ -1214,10 +1214,13 @@ async function replaceDataUrls(obj, path){
   return obj;
 }
 async function loadFromSupabase(){
-  if(!supabaseClient) return;
   try{
-    const { data, error } = await supabaseClient.from('site_content').select('content').eq('id','landing').maybeSingle();
-    if(error){ console.error('Erro ao carregar Supabase:', error); return; }
+    const response = await fetch(SUPABASE_URL + '/rest/v1/site_content?select=content&id=eq.landing', {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY }
+    });
+    if(!response.ok){ console.error('Erro ao carregar conteúdo:', response.status); return; }
+    const rows = await response.json();
+    const data = rows[0];
     if(data && data.content){
       S = Object.assign(JSON.parse(JSON.stringify(DEF)), data.content);
       try{localStorage.setItem('stjones4',JSON.stringify(S));}catch(e){}
