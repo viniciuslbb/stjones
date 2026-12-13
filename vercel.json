@@ -41,5 +41,35 @@
       "source": "/na-midia",
       "destination": "/na-midia.html"
     }
-  ]
+  ],
+  "images": {
+    "sizes": [
+      320,
+      800,
+      1200,
+      1920
+    ],
+    "qualities": [
+      85
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "minimumCacheTTL": 86400,
+    "localPatterns": [],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "tdlkqcxrgqplijukblvr.supabase.co",
+        "pathname": "^/storage/v1/object/public/site-images/.*$",
+        "search": ""
+      },
+      {
+        "protocol": "https",
+        "hostname": "pyqybgbkjgygzihecseu.supabase.co",
+        "pathname": "^/storage/v1/object/public/menu-images/.*$",
+        "search": ""
+      }
+    ]
+  }
 }
