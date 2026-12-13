@@ -50,7 +50,9 @@
       1920
     ],
     "qualities": [
-      85
+      90,
+      95,
+      100
     ],
     "formats": [
       "image/webp"
