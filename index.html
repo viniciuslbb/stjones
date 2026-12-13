@@ -593,7 +593,7 @@ img{max-width:100%;height:auto}
       <button class="hbg-btn" aria-label="Abrir menu" onclick="openDrawer()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="26" height="26"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
       </button>
-      <img class="topnav-logo" id="navLogoImg" src="./index_files/1777796657915-2sizzw65q4i.png" alt="St. Jones" onclick="scrollTo(0,0)">
+      <img class="topnav-logo" id="navLogoImg" width="80" height="80" src="https://tdlkqcxrgqplijukblvr.supabase.co/storage/v1/object/public/site-images/optimized/landing-logo/1777796657915-2sizzw65q4i.webp" alt="St. Jones" onclick="scrollTo(0,0)">
     </div>
     <div class="topnav-right">
       
@@ -1787,7 +1787,7 @@ function saveLogoFooter(){
 function applyLogo(){
   if(!S.logo) return;
   var navLogo=document.getElementById('navLogoImg');
-  if(navLogo) navLogo.src=S.logo;
+  if(navLogo && navLogo.getAttribute('src')!==S.logo) navLogo.src=S.logo;
   var loginLogo=document.getElementById('loginLogoImg');
   if(loginLogo) loginLogo.src=S.logo;
   var prev=document.getElementById('logoPreviewNav');
