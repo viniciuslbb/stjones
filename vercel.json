@@ -30,6 +30,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/index_files/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     }
   ],
   "rewrites": [
