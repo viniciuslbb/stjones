@@ -604,7 +604,7 @@ img{max-width:100%;height:auto}
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <img fetchpriority="high" id="heroBgImg" class="hero-bg" src="./index_files/1778130706494-j4om10ilii.png" alt="" style="display: block;">
+  <img fetchpriority="high" id="heroBgImg" class="hero-bg" src="https://tdlkqcxrgqplijukblvr.supabase.co/storage/v1/object/public/site-images/optimized/landing-hero-bg/1778139138794-vl424hccgn.webp" alt="" style="display: block;">
   <div class="hero-bg" id="heroFallback" style="background: linear-gradient(135deg, rgb(13, 47, 82) 0%, rgb(26, 115, 200) 100%); display: none;"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
@@ -694,7 +694,7 @@ Sem exagero. Só acerto.
 
 Osasco, Vila Mariana e Tatuapé.</p>
       </div>
-      <div class="brand-img-wrap" id="brandImgWrap"><img loading="lazy" decoding="async" src="./index_files/1778130905412-wutk7jps7y.png" alt="ST. JONES"></div>
+      <div class="brand-img-wrap" id="brandImgWrap"><img loading="lazy" decoding="async" src="https://tdlkqcxrgqplijukblvr.supabase.co/storage/v1/object/public/site-images/optimized/landing-brand-img/1778139156184-kkv7enbzs8o.webp" alt="ST. JONES"></div>
     </div>
   </div>
 </div>
@@ -1136,7 +1136,7 @@ setInterval(checkLojas, 60 * 1000);
 <script>
 // ─── STATE ───────────────────────────────────────────────────────────────────
 const DEF = {
-  hero:{h:'Como você quer seu pedido hoje?',btn1:'Peça e Retire',btn2:'Delivery',bg:''},
+  hero:{h:'Como você quer seu pedido hoje?',btn1:'Peça e Retire',btn2:'Delivery',bg:'https://tdlkqcxrgqplijukblvr.supabase.co/storage/v1/object/public/site-images/optimized/landing-hero-bg/1778139138794-vl424hccgn.webp'},
   cats:[
     {id:1,name:'Todos',emoji:'🍔',img:''},
     {id:2,name:'Hambúrgueres',emoji:'🥩',img:''},
@@ -1156,7 +1156,7 @@ const DEF = {
     {id:3,emoji:'⭐',img:'',line1:'A experiência St. Jones',line2:'100% pensada para você!'}
   ],
   app:{title:'Peça pelo nosso delivery direto',desc:'Faça seu pedido e seja o primeiro a saber das novidades. Fique por dentro de todas as nossas ofertas!',img:''},
-  brand:{title:'St. Jones',desc:'Hambúrgueres artesanais com blend próprio de carnes selecionadas, pão brioche tostado na hora e molhos feitos dentro de casa. Três lojas em São Paulo — Osasco, Vila Mariana e Tatuapé.',img:''},
+  brand:{title:'St. Jones',desc:'Hambúrgueres artesanais com blend próprio de carnes selecionadas, pão brioche tostado na hora e molhos feitos dentro de casa. Três lojas em São Paulo — Osasco, Vila Mariana e Tatuapé.',img:'https://tdlkqcxrgqplijukblvr.supabase.co/storage/v1/object/public/site-images/optimized/landing-brand-img/1778139156184-kkv7enbzs8o.webp'},
   cta:{text:'Registre-se e desfrute da experiência completa:',bold:'tenha acesso à ofertas e descontos exclusivos.',btn:'Registrar-se'},
   faqs:['Quais meios de pagamento a St. Jones aceita?','Como posso cancelar meu pedido?','Status do meu pedido','O meu pedido não chegou como esperado','Meu cartão foi rejeitado','Confirmação da compra?'],
   sociais:[
@@ -1603,7 +1603,7 @@ function applyHero(){
   if(S.hero.btn2) setLastText(document.getElementById('heroBtn2El'), S.hero.btn2);
   if(S.hero.bg){
     var bg=document.getElementById('heroBgImg');
-    if(bg){bg.src=S.hero.bg;bg.style.display='block';}
+    if(bg){if(bg.getAttribute('src')!==S.hero.bg)bg.src=S.hero.bg;bg.style.display='block';}
     var fb=document.getElementById('heroFallback');
     if(fb) fb.style.display='none';
   }
@@ -1708,7 +1708,7 @@ function applyBrand(){
   if(bt&&S.brand.title) bt.textContent=S.brand.title;
   if(bd&&S.brand.desc) bd.textContent=S.brand.desc;
   const wrap=document.getElementById('brandImgWrap');
-  if(S.brand.img){wrap.innerHTML=`<img loading="lazy" decoding="async" src="${S.brand.img}" alt="ST. JONES">`;}
+  if(S.brand.img && wrap.querySelector('img')?.getAttribute('src')!==S.brand.img){wrap.innerHTML=`<img loading="lazy" decoding="async" src="${S.brand.img}" alt="ST. JONES">`;}
 }
 
 function applyCta(){
