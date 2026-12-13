@@ -573,10 +573,7 @@ img{max-width:100%;height:auto}
     <button class="d-section-btn" onclick="this.classList.toggle(&#39;open&#39;)">St. Jones pra você <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9l6 6 6-6"></path></svg></button>
     <button class="d-section-btn" onclick="this.classList.toggle(&#39;open&#39;)">Ajuda <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M6 9l6 6 6-6"></path></svg></button>
     <hr class="d-divider">
-    <button class="d-link" onclick="openAdminLogin();closeDrawer()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-      Admin
-    </button>
+    
   </nav>
   <div class="drawer-app">
     <p class="drawer-app-title">Aproveite a<br><strong>melhor experiência</strong></p>
@@ -586,462 +583,6 @@ img{max-width:100%;height:auto}
     </div>
   </div>
 </div>
-
-<!-- LOGIN -->
-<div class="login-overlay" id="loginOverlay">
-  <div class="login-box">
-    <img class="login-logo" id="loginLogoImg" src="./index_files/1777796657915-2sizzw65q4i.png" alt="St. Jones">
-    <p class="login-sub">Acesso administrativo</p>
-    <div class="lfg"><label>Senha</label><input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key===&#39;Enter&#39;)doLogin()"></div>
-    <div class="login-err" id="loginErr">Senha incorreta</div>
-    <button class="btn-login" onclick="doLogin()">Entrar</button>
-  </div>
-</div>
-
-<!-- ADMIN MODAL -->
-<div class="admin-overlay" id="adminOverlay">
-  <div class="admin-modal">
-
-    <!-- SIDEBAR -->
-    <div class="admin-sidebar">
-      <div class="admin-sidebar-logo">
-        <p>Painel admin</p>
-        <strong>St. Jones</strong>
-      </div>
-      <div class="admin-sidebar-menu">
-        <button class="admin-tab" onclick="swTab('visibilidade',this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-          Exibição
-        </button>
-        <button class="admin-tab active" onclick="swTab(&#39;hero&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path></svg>
-          Hero
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;logo&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>
-          Logo
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;cats&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-          Categorias
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;banners&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"></rect><path d="M3 9h18"></path></svg>
-          Banners
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;cardapio&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"></path><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
-          Cardápio
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;beneficios&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
-          Benefícios
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;lojas&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
-          Lojas
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;social&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-          Redes Sociais
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;rodape&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="14" width="18" height="7" rx="2"></rect><path d="M3 10h18M3 6h18"></path></svg>
-          Rodapé
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;textos&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-          Textos
-        </button>
-        <button class="admin-tab" onclick="swTab(&#39;app&#39;,this)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12" y2="18"></line></svg>
-          App / Franquia
-        </button>
-      </div>
-    </div>
-
-    <!-- MAIN CONTENT -->
-    <div class="admin-main">
-      <div class="admin-hdr">
-        <div>
-          <div class="admin-hdr-title" id="adminSectionTitle">Hero</div>
-          <div class="admin-hdr-sub" id="adminSectionSub">Edite o topo da página</div>
-        </div>
-        <button class="admin-x" onclick="closeAdmin()">✕</button>
-      </div>
-      <div class="admin-body">
-
-
-      <!-- VISIBILIDADE -->
-      <div class="admin-sec" id="tab-visibilidade">
-        <p class="asec-label">O que aparece no site</p>
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>✓</span> Ativar ou ocultar seções</div>
-          <p style="font-size:.76rem;color:var(--gray-mid);line-height:1.55;margin-bottom:1rem">Desative uma seção para ela sumir do site público. O conteúdo continuará salvo no painel.</p>
-          <div class="visibility-list" id="visibilityList"></div>
-        </div>
-      </div>
-
-      <!-- LOGO -->
-      <div class="admin-sec" id="tab-logo">
-        <p class="asec-label">Logos do site</p>
-
-        <!-- LOGO NAV -->
-        <div class="admin-subsection" style="margin-bottom:1rem">
-          <div class="admin-subsection-title"><span>1</span> Logo do topo (nav)</div>
-          <div style="background:var(--blue);padding:1rem 1.5rem;border-radius:10px;display:inline-flex;align-items:center;margin-bottom:.8rem">
-            <img id="logoPreviewNav" src="./index_files/1777796657915-2sizzw65q4i.png" style="height:44px;width:auto;object-fit:contain" alt="Logo nav">
-          </div>
-          <p style="font-size:.75rem;color:var(--gray-mid);margin-bottom:.8rem">Aparece no menu superior e na tela de login.</p>
-          <div class="frow full">
-            <div class="fgroup">
-              <label>Nova imagem — logo do topo</label>
-              <div class="upload-box">
-                <input type="file" accept="image/*" onchange="prevLogoNav(event)">
-                <strong>Clique para enviar</strong>
-                <p>PNG com fundo transparente · recomendado</p>
-              </div>
-              <div id="logoNavPrev" style="margin-top:.6rem"></div>
-            </div>
-          </div>
-          <button class="btn-save" onclick="saveLogoNav()">Aplicar logo do topo</button>
-        </div>
-
-        <!-- LOGO RODAPÉ -->
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>2</span> Logo do rodapé (footer)</div>
-          <div style="background:var(--blue-dark);padding:1rem 1.5rem;border-radius:10px;display:inline-flex;align-items:center;margin-bottom:.8rem">
-            <img id="logoPreviewFooter" src="./index_files/1777796659229-5r4hliuklzi.png" style="height:44px;width:auto;object-fit:contain" alt="Logo footer">
-          </div>
-          <p style="font-size:.75rem;color:var(--gray-mid);margin-bottom:.8rem">Aparece no rodapé do site. Pode ser diferente do topo.</p>
-          <div class="frow full">
-            <div class="fgroup">
-              <label>Nova imagem — logo do rodapé</label>
-              <div class="upload-box">
-                <input type="file" accept="image/*" onchange="prevLogoFooter(event)">
-                <strong>Clique para enviar</strong>
-                <p>PNG com fundo transparente · recomendado</p>
-              </div>
-              <div id="logoFooterPrev" style="margin-top:.6rem"></div>
-            </div>
-          </div>
-          <button class="btn-save" onclick="saveLogoFooter()">Aplicar logo do rodapé</button>
-        </div>
-      </div>
-
-      <!-- LOJAS -->
-      <div class="admin-sec" id="tab-lojas">
-        <p class="asec-label">Gerenciar lojas</p>
-
-        <!-- OSASCO -->
-        <div class="admin-subsection" style="margin-bottom:1rem">
-          <div class="admin-subsection-title"><span>1</span> Osasco</div>
-          <div class="frow">
-            <div class="fgroup"><label>Nome da loja</label><input type="text" id="l1-nome" value="Osasco"></div>
-            <div class="fgroup"><label>Plataforma</label>
-              <select id="l1-plat">
-                <option value="99food" selected>99Food</option>
-              </select>
-            </div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>Endereço completo</label>
-              <input type="text" id="l1-end" value="Av. Pau Brasil, 264 — Cidade das Flores, Osasco/SP — CEP 06184-010">
-            </div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>Horário (texto exibido)</label>
-              <input type="text" id="l1-horario" value="Seg e Ter fechado · Qua 18h–23h · Qui 17h30–23h · Sex 10h45–14h e 17h30–23h30 · Sáb 17h30–23h30 · Dom 18h–23h30">
-            </div>
-          </div>
-          <div class="frow full"><div class="fgroup"><label>Horários por dia (fechamento menor que abertura indica madrugada seguinte)</label><div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d1" > Seg</label><input aria-label="Abertura Seg" type="time" id="l1-open1" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Seg" type="time" id="l1-close1" value="22:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l1-extra1" > 2º período Seg</label><input aria-label="Segunda abertura Seg" type="time" id="l1-openB1" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Seg" type="time" id="l1-closeB1" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d2" > Ter</label><input aria-label="Abertura Ter" type="time" id="l1-open2" value="13:00" step="60"><span>até</span><input aria-label="Fechamento Ter" type="time" id="l1-close2" value="22:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l1-extra2" > 2º período Ter</label><input aria-label="Segunda abertura Ter" type="time" id="l1-openB2" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Ter" type="time" id="l1-closeB2" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d3" checked> Qua</label><input aria-label="Abertura Qua" type="time" id="l1-open3" value="18:00" step="60"><span>até</span><input aria-label="Fechamento Qua" type="time" id="l1-close3" value="23:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l1-extra3" > 2º período Qua</label><input aria-label="Segunda abertura Qua" type="time" id="l1-openB3" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Qua" type="time" id="l1-closeB3" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d4" checked> Qui</label><input aria-label="Abertura Qui" type="time" id="l1-open4" value="17:30" step="60"><span>até</span><input aria-label="Fechamento Qui" type="time" id="l1-close4" value="23:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l1-extra4" > 2º período Qui</label><input aria-label="Segunda abertura Qui" type="time" id="l1-openB4" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Qui" type="time" id="l1-closeB4" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d5" checked> Sex</label><input aria-label="Abertura Sex" type="time" id="l1-open5" value="10:45" step="60"><span>até</span><input aria-label="Fechamento Sex" type="time" id="l1-close5" value="14:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l1-extra5" checked> 2º período Sex</label><input aria-label="Segunda abertura Sex" type="time" id="l1-openB5" value="17:30" step="60"><span>até</span><input aria-label="Segundo fechamento Sex" type="time" id="l1-closeB5" value="23:30" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d6" checked> Sáb</label><input aria-label="Abertura Sáb" type="time" id="l1-open6" value="17:30" step="60"><span>até</span><input aria-label="Fechamento Sáb" type="time" id="l1-close6" value="23:30" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l1-extra6" > 2º período Sáb</label><input aria-label="Segunda abertura Sáb" type="time" id="l1-openB6" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Sáb" type="time" id="l1-closeB6" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l1-d0" checked> Dom</label><input aria-label="Abertura Dom" type="time" id="l1-open0" value="18:00" step="60"><span>até</span><input aria-label="Fechamento Dom" type="time" id="l1-close0" value="23:30" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l1-extra0" > 2º período Dom</label><input aria-label="Segunda abertura Dom" type="time" id="l1-openB0" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Dom" type="time" id="l1-closeB0" value="23:00" step="60"></div></div></div>
-          <div class="frow full">
-            <div class="fgroup"><label>Link de pedido</label>
-              <input type="text" id="l1-link" value="https://oia.99app.com/dlp9/d2SqsU?area=BR">
-            </div>
-          </div>
-          <button class="btn-save" onclick="saveLoja(1)">Salvar Osasco</button>
-        </div>
-
-        <!-- VILA MARIANA -->
-        <div class="admin-subsection" style="margin-bottom:1rem">
-          <div class="admin-subsection-title"><span>2</span> Vila Mariana</div>
-          <div class="frow">
-            <div class="fgroup"><label>Nome da loja</label><input type="text" id="l2-nome" value="Vila Mariana"></div>
-            <div class="fgroup"><label>Plataforma</label>
-              <select id="l2-plat">
-                <option value="99food" selected>99Food</option>
-              </select>
-            </div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>Endereço completo</label>
-              <input type="text" id="l2-end" value="Rua França Pinto, 193 — Vila Mariana, São Paulo/SP — CEP 04016-031">
-            </div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>Horário (texto exibido)</label>
-              <input type="text" id="l2-horario" value="Seg 14h–22h · Ter 14h–22h · Qua 14h–3h · Qui 14h–3h · Sex 12h–3h · Sáb 14h–3h · Dom 17h45–22h">
-            </div>
-          </div>
-          <div class="frow full"><div class="fgroup"><label>Horários por dia (fechamento menor que abertura indica madrugada seguinte)</label><div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d1" checked> Seg</label><input aria-label="Abertura Seg" type="time" id="l2-open1" value="14:00" step="60"><span>até</span><input aria-label="Fechamento Seg" type="time" id="l2-close1" value="22:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l2-extra1" > 2º período Seg</label><input aria-label="Segunda abertura Seg" type="time" id="l2-openB1" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Seg" type="time" id="l2-closeB1" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d2" checked> Ter</label><input aria-label="Abertura Ter" type="time" id="l2-open2" value="14:00" step="60"><span>até</span><input aria-label="Fechamento Ter" type="time" id="l2-close2" value="22:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l2-extra2" > 2º período Ter</label><input aria-label="Segunda abertura Ter" type="time" id="l2-openB2" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Ter" type="time" id="l2-closeB2" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d3" checked> Qua</label><input aria-label="Abertura Qua" type="time" id="l2-open3" value="14:00" step="60"><span>até</span><input aria-label="Fechamento Qua" type="time" id="l2-close3" value="03:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l2-extra3" > 2º período Qua</label><input aria-label="Segunda abertura Qua" type="time" id="l2-openB3" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Qua" type="time" id="l2-closeB3" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d4" checked> Qui</label><input aria-label="Abertura Qui" type="time" id="l2-open4" value="14:00" step="60"><span>até</span><input aria-label="Fechamento Qui" type="time" id="l2-close4" value="03:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l2-extra4" > 2º período Qui</label><input aria-label="Segunda abertura Qui" type="time" id="l2-openB4" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Qui" type="time" id="l2-closeB4" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d5" checked> Sex</label><input aria-label="Abertura Sex" type="time" id="l2-open5" value="12:00" step="60"><span>até</span><input aria-label="Fechamento Sex" type="time" id="l2-close5" value="03:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l2-extra5" > 2º período Sex</label><input aria-label="Segunda abertura Sex" type="time" id="l2-openB5" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Sex" type="time" id="l2-closeB5" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d6" checked> Sáb</label><input aria-label="Abertura Sáb" type="time" id="l2-open6" value="14:00" step="60"><span>até</span><input aria-label="Fechamento Sáb" type="time" id="l2-close6" value="03:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l2-extra6" > 2º período Sáb</label><input aria-label="Segunda abertura Sáb" type="time" id="l2-openB6" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Sáb" type="time" id="l2-closeB6" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l2-d0" checked> Dom</label><input aria-label="Abertura Dom" type="time" id="l2-open0" value="17:45" step="60"><span>até</span><input aria-label="Fechamento Dom" type="time" id="l2-close0" value="22:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l2-extra0" > 2º período Dom</label><input aria-label="Segunda abertura Dom" type="time" id="l2-openB0" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Dom" type="time" id="l2-closeB0" value="23:00" step="60"></div></div></div>
-          <div class="frow full">
-            <div class="fgroup"><label>Link de pedido</label>
-              <input type="text" id="l2-link" value="https://oia.99app.com/dlp9/fTVDRQ?area=BR">
-            </div>
-          </div>
-          <button class="btn-save" onclick="saveLoja(2)">Salvar Vila Mariana</button>
-        </div>
-
-        <!-- TATUAPÉ -->
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>3</span> Tatuapé</div>
-          <div class="frow">
-            <div class="fgroup"><label>Nome da loja</label><input type="text" id="l3-nome" value="Tatuapé"></div>
-            <div class="fgroup"><label>Plataforma</label>
-              <select id="l3-plat">
-                <option value="99food" selected>99Food</option>
-              </select>
-            </div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>Endereço completo</label>
-              <input type="text" id="l3-end" value="Rua Coelho Lisboa, 501 — Cidade Mãe do Céu, São Paulo/SP — CEP 03323-040">
-            </div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>Horário (texto exibido)</label>
-              <input type="text" id="l3-horario" value="Seg a Sáb, 11h30 às 22h30 · Dom, 17h30 às 22h">
-            </div>
-          </div>
-          <div class="frow full"><div class="fgroup"><label>Horários por dia (fechamento menor que abertura indica madrugada seguinte)</label><div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d1" checked> Seg</label><input aria-label="Abertura Seg" type="time" id="l3-open1" value="11:30" step="60"><span>até</span><input aria-label="Fechamento Seg" type="time" id="l3-close1" value="22:30" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l3-extra1" > 2º período Seg</label><input aria-label="Segunda abertura Seg" type="time" id="l3-openB1" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Seg" type="time" id="l3-closeB1" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d2" checked> Ter</label><input aria-label="Abertura Ter" type="time" id="l3-open2" value="11:30" step="60"><span>até</span><input aria-label="Fechamento Ter" type="time" id="l3-close2" value="22:30" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l3-extra2" > 2º período Ter</label><input aria-label="Segunda abertura Ter" type="time" id="l3-openB2" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Ter" type="time" id="l3-closeB2" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d3" checked> Qua</label><input aria-label="Abertura Qua" type="time" id="l3-open3" value="11:30" step="60"><span>até</span><input aria-label="Fechamento Qua" type="time" id="l3-close3" value="22:30" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l3-extra3" > 2º período Qua</label><input aria-label="Segunda abertura Qua" type="time" id="l3-openB3" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Qua" type="time" id="l3-closeB3" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d4" checked> Qui</label><input aria-label="Abertura Qui" type="time" id="l3-open4" value="11:30" step="60"><span>até</span><input aria-label="Fechamento Qui" type="time" id="l3-close4" value="22:30" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l3-extra4" > 2º período Qui</label><input aria-label="Segunda abertura Qui" type="time" id="l3-openB4" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Qui" type="time" id="l3-closeB4" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d5" checked> Sex</label><input aria-label="Abertura Sex" type="time" id="l3-open5" value="11:30" step="60"><span>até</span><input aria-label="Fechamento Sex" type="time" id="l3-close5" value="22:30" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l3-extra5" > 2º período Sex</label><input aria-label="Segunda abertura Sex" type="time" id="l3-openB5" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Sex" type="time" id="l3-closeB5" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d6" checked> Sáb</label><input aria-label="Abertura Sáb" type="time" id="l3-open6" value="11:30" step="60"><span>até</span><input aria-label="Fechamento Sáb" type="time" id="l3-close6" value="22:30" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l3-extra6" > 2º período Sáb</label><input aria-label="Segunda abertura Sáb" type="time" id="l3-openB6" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Sáb" type="time" id="l3-closeB6" value="23:00" step="60"></div>
-<div style="display:flex;align-items:center;gap:.4rem;margin:.3rem 0"><label style="min-width:62px"><input type="checkbox" id="l3-d0" checked> Dom</label><input aria-label="Abertura Dom" type="time" id="l3-open0" value="17:30" step="60"><span>até</span><input aria-label="Fechamento Dom" type="time" id="l3-close0" value="22:00" step="60"></div><div style="display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1rem"><label><input type="checkbox" id="l3-extra0" > 2º período Dom</label><input aria-label="Segunda abertura Dom" type="time" id="l3-openB0" value="17:00" step="60"><span>até</span><input aria-label="Segundo fechamento Dom" type="time" id="l3-closeB0" value="23:00" step="60"></div></div></div>
-          <div class="frow full">
-            <div class="fgroup"><label>Link de pedido</label>
-              <input type="text" id="l3-link" value="https://oia.99app.com/dlp9/4lgV8X?area=BR">
-            </div>
-          </div>
-          <button class="btn-save" onclick="saveLoja(3)">Salvar Tatuapé</button>
-        </div>
-
-      </div>
-
-      <!-- HERO -->
-      <div class="admin-sec active" id="tab-hero">
-        <p class="asec-label">Seção hero (topo da página)</p>
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>1</span> Textos do Hero</div>
-          <div class="frow full"><div class="fgroup"><label>Frase principal</label><input type="text" id="heroH" placeholder="Como você quer seu pedido hoje?"></div></div>
-          <div class="frow"><div class="fgroup"><label>Texto botão 1</label><input type="text" id="heroBtn1" placeholder="Peça e Retire"></div><div class="fgroup"><label>Texto botão 2</label><input type="text" id="heroBtn2" placeholder="Delivery"></div></div>
-        </div>
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>2</span> Imagem de fundo do Hero</div>
-          <div class="frow full"><div class="fgroup"><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;heroPrev&#39;,&#39;_hImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou WEBP · 1920×1080px recomendado</p></div><div id="heroPrev"></div></div></div>
-        </div>
-        <button class="btn-save" onclick="saveHero()">Salvar hero</button>
-      </div>
-
-      <!-- CATEGORIAS -->
-      <div class="admin-sec" id="tab-cats">
-        <p class="asec-label">Ícones e labels das categorias</p>
-        <div id="catsList" class="ilist"></div>
-        <p style="font-size:.75rem;color:var(--gray-mid);margin-bottom:1rem">Clique em uma categoria para editar nome e ícone/foto</p>
-        <div id="catEditForm" style="display:none">
-          <hr class="divln">
-          <div class="admin-subsection-title"><span>✏️</span> Editando categoria: <span id="catEditName" style="color:var(--blue)"></span></div>
-          <div class="frow"><div class="fgroup"><label>Nome da categoria</label><input type="text" id="catName"></div><div class="fgroup"><label>Emoji (ou deixe vazio para usar foto)</label><input type="text" id="catEmoji" placeholder="🍔"></div></div>
-          <div class="frow full"><div class="fgroup"><label>Foto do ícone (substitui o emoji)</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;catPrev&#39;,&#39;_catImg&#39;)"><strong>Clique para enviar foto</strong><p>PNG ou JPG · 100×100px recomendado</p></div><div id="catPrev"></div></div></div>
-          <button class="btn-save" onclick="saveCat()">Salvar categoria</button>
-        </div>
-      </div>
-
-      <!-- BANNERS -->
-      <div class="admin-sec" id="tab-banners">
-        <p class="asec-label">Os 3 banners de promoção</p>
-        <div id="bannersList" class="ilist"></div>
-        <button class="btn-add-item" onclick="togForm(&#39;bannerForm&#39;)">+ Novo banner</button>
-        <div id="bannerForm" style="display:none">
-          <hr class="divln">
-          <div class="frow"><div class="fgroup"><label>Título</label><input type="text" id="bTitle" placeholder="Ex: Hambúrguer Clássico"></div><div class="fgroup"><label>Badge (NOVO, OFERTA…)</label><input type="text" id="bBadge" placeholder="NOVO"></div></div>
-          <div class="frow full"><div class="fgroup"><label>Subtítulo</label><input type="text" id="bSub" placeholder="Só esta semana"></div></div>
-          <div class="frow full"><div class="fgroup"><label>Imagem do banner</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;bPrev&#39;,&#39;_bImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou PNG · 600×400px</p></div><div id="bPrev"></div></div></div>
-          <button class="btn-save" onclick="saveBanner()">Salvar banner</button>
-        </div>
-      </div>
-
-      <!-- CARDÁPIO -->
-      <div class="admin-sec" id="tab-cardapio">
-        <p class="asec-label">Produtos do cardápio</p>
-        <p style="font-size:.78rem;color:var(--gray-mid);margin-bottom:.6rem">Segure a alça ⠿ e arraste para mudar a ordem dos produtos. Ou use as setas.</p><button type="button" class="btn-add-item" onclick="importYouMCProducts()">Importar 19 produtos do YouMC</button><p style="font-size:.75rem;color:var(--gray-mid);margin:.5rem 0">Adiciona produtos que ainda não existem, sem substituir seus cadastros.</p><div id="adminProductCategories" class="admin-product-filters" aria-label="Categorias de produtos"></div><div id="produtosList" class="ilist"></div>
-        <button class="btn-add-item" onclick="openProductForm()">+ Novo produto</button>
-        <div id="produtoForm" style="display:none">
-          <hr class="divln">
-          <div class="frow"><div class="fgroup"><label>Nome</label><input type="text" id="pNome" placeholder="Hambúrguer Clássico"></div><div class="fgroup"><label>Categoria</label><select id="pCat"><option>Hambúrgueres</option><option>Chicken</option><option>Acompanhamentos</option><option>Combos</option><option>Sobremesas</option><option>Bebidas</option><option>Lançamentos</option></select></div></div>
-          <div class="frow"><div class="fgroup"><label>Preço (R$)</label><input type="text" id="pPreco" placeholder="32,90"></div><div class="fgroup"><label>Loja</label><select id="pLoja"><option>Todas</option><option>Osasco</option><option>Vila Mariana</option><option>Tatuapé</option></select></div></div>
-          <div class="frow full"><div class="fgroup"><label>Descrição</label><textarea id="pDesc" placeholder="Ingredientes e descrição"></textarea></div></div><div class="visibility-row"><div><strong>Produto esgotado</strong><small>Continua no cardápio, com aviso de indisponibilidade.</small></div><label class="vis-switch"><input type="checkbox" id="pSoldOut" aria-label="Produto esgotado"><span class="vis-slider"></span></label></div>
-          <div class="frow full"><div class="fgroup"><label>Foto do produto</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;pPrev&#39;,&#39;_pImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou PNG · 600×600px</p></div><div id="pPrev"></div><button type="button" class="btn-add-item" onclick="removeProductPhoto()">Remover foto</button></div></div>
-          <div class="frow full"><div class="fgroup"><label>Link 99Food do produto: Osasco</label><input type="url" id="p99-osasco" placeholder="https://oia.99app.com/dlp9/..."></div></div>
-<div class="frow full"><div class="fgroup"><label>Link 99Food do produto: Vila Mariana</label><input type="url" id="p99-vilamariana" placeholder="https://oia.99app.com/dlp9/..."></div></div>
-<div class="frow full"><div class="fgroup"><label>Link 99Food do produto: Tatuapé</label><input type="url" id="p99-tatuape" placeholder="https://oia.99app.com/dlp9/..."></div></div>
-          <button class="btn-save" id="pSaveBtn" onclick="saveProduto()">Salvar produto</button> <button type="button" class="btn-add-item" onclick="closeProductForm()">Cancelar</button>
-        </div>
-      </div>
-
-      <!-- BENEFÍCIOS -->
-      <div class="admin-sec" id="tab-beneficios">
-        <p class="asec-label">Os 3 ícones de benefício + textos</p>
-        <div id="benefList"></div>
-      </div>
-
-      <!-- APP BANNER -->
-      <div class="admin-sec" id="tab-app">
-        <p class="asec-label">Seção banner do App</p>
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>1</span> Textos do banner</div>
-          <div class="frow full"><div class="fgroup"><label>Título</label><input type="text" id="appTitle" placeholder="Peça pelo nosso delivery direto"></div></div>
-          <div class="frow full"><div class="fgroup"><label>Descrição</label><textarea id="appDesc" placeholder="Faça seu pedido e seja o primeiro a saber das novidades..."></textarea></div></div>
-        </div>
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>2</span> Foto/imagem do banner do App</div>
-          <div class="frow full"><div class="fgroup"><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;appPrev&#39;,&#39;_appImg&#39;)"><strong>Clique para enviar imagem</strong><p>JPG ou PNG · aparece no lado direito do banner amarelo</p></div><div id="appPrev"></div></div></div>
-        </div>
-        <button class="btn-save" onclick="saveApp()">Salvar seção App</button>
-      </div>
-
-      <!-- REDES SOCIAIS -->
-      <div class="admin-sec" id="tab-social">
-        <p class="asec-label">Redes sociais</p>
-        <div id="socialList"></div>
-        <button class="btn-add-item" style="margin-top:.5rem" onclick="togForm(&#39;socialNewForm&#39;)">+ Nova rede social</button>
-        <div id="socialNewForm" style="display:none">
-          <hr class="divln">
-          <div class="admin-subsection-title"><span>+</span> Nova rede social</div>
-          <div class="frow">
-            <div class="fgroup"><label>Nome (ex: Instagram)</label><input type="text" id="sn-nome" placeholder="Instagram"></div>
-            <div class="fgroup"><label>URL do perfil</label><input type="url" id="sn-url" placeholder="https://instagram.com/stjones"></div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup">
-              <label>Ícone (PNG transparente)</label>
-              <div class="upload-box">
-                <input type="file" accept="image/*" onchange="prevImg(event,&#39;snPrev&#39;,&#39;_snImg&#39;)">
-                <strong>Clique para enviar ícone</strong>
-                <p>PNG com fundo transparente · 64×64px</p>
-              </div>
-              <div id="snPrev"></div>
-            </div>
-          </div>
-          <button class="btn-save" onclick="addSocial()">Adicionar rede</button>
-        </div>
-        <div id="socialEditForm" style="display:none">
-          <hr class="divln">
-          <div class="admin-subsection-title"><span>✏️</span> Editando: <span id="socialEditName" style="color:var(--blue)"></span></div>
-          <div class="frow full">
-            <div class="fgroup"><label>Nome da rede</label><input type="text" id="social-nome" placeholder="Instagram"></div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup"><label>URL do perfil</label><input type="url" id="social-url" placeholder="https://instagram.com/stjones"></div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup">
-              <label>Ícone (PNG transparente)</label>
-              <div class="upload-box">
-                <input type="file" accept="image/*" onchange="prevImg(event,&#39;socialPrev&#39;,&#39;_socialImg&#39;)">
-                <strong>Clique para enviar novo ícone</strong>
-                <p>PNG com fundo transparente · 64×64px</p>
-              </div>
-              <div id="socialPrev"></div>
-            </div>
-          </div>
-          <button class="btn-save" onclick="saveSocial()">Salvar alterações</button>
-        </div>
-      </div>
-
-      <!-- RODAPÉ -->
-      <div class="admin-sec" id="tab-rodape">
-        <p class="asec-label">Conteúdo dos popups do rodapé</p>
-
-        <!-- QUEM SOMOS -->
-        <div class="admin-subsection" style="margin-bottom:1rem">
-          <div class="admin-subsection-title"><span>1</span> Popup — Quem Somos / Institucional</div>
-          <div class="frow">
-            <div class="fgroup"><label>Tag (ex: Nossa história)</label><input type="text" id="qs-tag" placeholder="Nossa história"></div>
-            <div class="fgroup"><label>Título do popup</label><input type="text" id="qs-title" placeholder="Quem Somos"></div>
-          </div>
-          <div class="frow full">
-            <div class="fgroup">
-              <label>Texto (aparece no popup)</label>
-              <textarea id="qs-text" style="min-height:140px" placeholder="Conte a história da marca, missão, valores..."></textarea>
-            </div>
-          </div>
-          <button class="btn-save" onclick="savePopupQuemSomos()">Salvar</button>
-        </div>
-
-        <!-- CONTATO -->
-        <div class="admin-subsection" style="margin-bottom:1rem">
-          <div class="admin-subsection-title"><span>2</span> Popup — Contato</div>
-          <p style="font-size:.78rem;color:var(--gray-mid);margin-bottom:.8rem">O formulário de contato envia as mensagens via WhatsApp para o número <strong>(11) 99444-0000</strong>. Para mudar o número, edite no código.</p>
-          <div class="frow full">
-            <div class="fgroup"><label>Mensagem de rodapé do formulário</label><input type="text" id="ct-footer-msg" placeholder="Respondemos em até 24 horas"></div>
-          </div>
-          <button class="btn-save" onclick="savePopupContato()">Salvar</button>
-        </div>
-
-        <!-- RESTAURANTES -->
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>3</span> Popup — Restaurantes</div>
-          <p style="font-size:.78rem;color:var(--gray-mid)">O popup de Restaurantes exibe automaticamente as 3 lojas com endereços e horários cadastrados na aba <strong>Lojas</strong>. Para editar, vá até a aba Lojas.</p>
-        </div>
-      </div>
-
-      <!-- TEXTOS GERAIS -->
-      <div class="admin-sec" id="tab-textos">
-        <p class="asec-label">Editar todos os textos da página</p>
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>A</span> Seção Sobre / Brand</div>
-          <div class="frow"><div class="fgroup"><label>Título da seção</label><input type="text" id="brandTitle" placeholder="St. Jones"></div></div>
-          <div class="frow full"><div class="fgroup"><label>Descrição</label><textarea id="brandDesc" placeholder="Hambúrgueres artesanais..."></textarea></div></div>
-          <div class="frow full"><div class="fgroup"><label>Foto da seção sobre</label><div class="upload-box"><input type="file" accept="image/*" onchange="prevImg(event,&#39;brandPrev&#39;,&#39;_brandImg&#39;)"><strong>Clique para enviar</strong><p>JPG ou PNG · aparece ao lado do texto</p></div><div id="brandPrev"></div></div></div>
-          <button class="btn-save" onclick="saveBrand()">Salvar seção sobre</button>
-        </div>
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>B</span> Faixa de CTA (amarela)</div>
-          <div class="frow full"><div class="fgroup"><label>Texto da faixa</label><input type="text" id="ctaText" placeholder="Registre-se e desfrute da experiência completa:"></div></div>
-          <div class="frow"><div class="fgroup"><label>Texto em negrito</label><input type="text" id="ctaBold" placeholder="tenha acesso à ofertas e descontos exclusivos."></div><div class="fgroup"><label>Texto do botão</label><input type="text" id="ctaBtn" placeholder="Registrar-se"></div></div>
-          <button class="btn-save" onclick="saveCta()">Salvar faixa CTA</button>
-        </div>
-        <div class="admin-subsection">
-          <div class="admin-subsection-title"><span>C</span> Perguntas do FAQ</div>
-          <div id="faqAdmin"></div>
-          <button class="btn-add-item" onclick="addFaq()">+ Adicionar pergunta</button>
-          <button class="btn-save" onclick="saveFaq()">Salvar FAQ</button>
-        </div>
-      </div>
-
-    </div>
-  
-      </div>
-    </div>
-
-  </div>
-
 
 <!-- NAV -->
 <header class="topnav">
@@ -1053,7 +594,7 @@ img{max-width:100%;height:auto}
       <img class="topnav-logo" id="navLogoImg" src="./index_files/1777796657915-2sizzw65q4i.png" alt="St. Jones" onclick="scrollTo(0,0)">
     </div>
     <div class="topnav-right">
-      <a class="btn-entrar" href="file:///C:/Users/User/Downloads/index_8.html#" onclick="openAdminLogin();return false">Entrar</a>
+      
     </div>
   </div>
 
@@ -1117,7 +658,7 @@ img{max-width:100%;height:auto}
 <div class="sec-wrapper" style="display:none;background:#fff;padding-top:1.5rem;padding-bottom:2rem" id="cardapio">
   <div class="sec-inner">
     <h2 class="sec-title" id="menuCategoryTitle" style="margin-bottom:1rem">Cardápio</h2>
-    <div class="prod-grid" id="prodGrid"><div class="prod-empty" onclick="openAdminLogin()"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Adicionar produto</div></div>
+    <div class="prod-grid" id="prodGrid"><div class="prod-empty" ><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Nenhum produto disponível</div></div>
   </div>
 </div>
 
@@ -1174,7 +715,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
           <div class="b3-title">Vai Brasil</div>
           
         </div>
-      </div><div class="b3-empty" onclick="openAdminLogin()">+ Adicionar banner</div></div>
+      </div></div>
   </div>
 </div>
 
@@ -1183,19 +724,19 @@ Osasco, Vila Mariana e Tatuapé.</p>
   <div class="sec-inner">
     <div class="benef-grid" id="benefGrid">
     <div class="benef-item">
-      <div class="benef-icon-wrap" onclick="openAdminLogin()">
+      <div class="benef-icon-wrap" >
         <span>🛵</span>
       </div>
       <p class="benef-text">Peça para entregar ou retire<strong>no restaurante que preferir</strong></p>
     </div>
     <div class="benef-item">
-      <div class="benef-icon-wrap" onclick="openAdminLogin()">
+      <div class="benef-icon-wrap" >
         <span>📱</span>
       </div>
       <p class="benef-text">Registre-se e aproveite os<strong>benefícios e descontos!</strong></p>
     </div>
     <div class="benef-item">
-      <div class="benef-icon-wrap" onclick="openAdminLogin()">
+      <div class="benef-icon-wrap" >
         <span>⭐</span>
       </div>
       <p class="benef-text">A experiência St. Jones<strong>100% pensada para você!</strong></p>
@@ -1591,7 +1132,6 @@ setInterval(checkLojas, 60 * 1000);
 
 <script>
 // ─── STATE ───────────────────────────────────────────────────────────────────
-const PASS = 'stjones2025';
 const DEF = {
   hero:{h:'Como você quer seu pedido hoje?',btn1:'Peça e Retire',btn2:'Delivery',bg:''},
   cats:[
@@ -1672,21 +1212,6 @@ async function replaceDataUrls(obj, path){
   }
   return obj;
 }
-async function syncToSupabase(){
-  if(!supabaseClient || _syncing) return;
-  _syncing = true;
-  try{
-    await replaceDataUrls(S, 'landing');
-    try{localStorage.setItem('stjones4',JSON.stringify(S));}catch(e){}
-    const { error } = await supabaseClient.from('site_content').upsert({
-      id: 'landing',
-      content: S,
-      updated_at: new Date().toISOString()
-    });
-    if(error) console.error('Erro ao salvar conteúdo no Supabase:', error);
-  }catch(e){ console.error('Falha ao sincronizar com Supabase:', e); }
-  _syncing = false;
-}
 async function loadFromSupabase(){
   if(!supabaseClient) return;
   try{
@@ -1699,30 +1224,8 @@ async function loadFromSupabase(){
     }
   }catch(e){ console.error('Falha ao carregar Supabase:', e); }
 }
-function save(){
-  try{localStorage.setItem('stjones4',JSON.stringify(S));}catch(e){}
-  clearTimeout(_syncTimer);
-  _syncTimer = setTimeout(syncToSupabase, 350);
-}
-function toast(m='Salvo!'){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
-
-// ─── DRAWER ──────────────────────────────────────────────────────────────────
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerOverlay').classList.add('open');document.body.style.overflow='hidden';}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');document.body.style.overflow='';}
-
-// ─── ADMIN ───────────────────────────────────────────────────────────────────
-function openAdminLogin(){document.getElementById('loginOverlay').classList.add('open');setTimeout(()=>document.getElementById('loginPass').focus(),100);}
-function doLogin(){
-  if(document.getElementById('loginPass').value===PASS){
-    document.getElementById('loginOverlay').classList.remove('open');
-    document.getElementById('loginPass').value='';
-    document.getElementById('loginErr').style.display='none';
-    document.getElementById('adminOverlay').classList.add('open');
-    renderAdmin();
-  } else {document.getElementById('loginErr').style.display='block';}
-}
-function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');renderSite();
-}
+function save(){}
+function openAdminLogin(){location.href='/admin';}
 const adminTitles={
   visibilidade:['Exibição','Escolha o que aparece no site'],
   hero:['Hero','Edite o topo da página'],
@@ -2122,7 +1625,7 @@ function renderBanners(){
           ${b.sub?`<div class="b3-sub">${b.sub}</div>`:''}
         </div>
       </div>`
-    :`<div class="b3-empty" onclick="openAdminLogin()">+ Adicionar banner</div>`
+    :``
   ).join('');
 }
 
@@ -2177,7 +1680,7 @@ function renderProdutos(cat='Todos'){
 function renderBeneficios(){
   document.getElementById('benefGrid').innerHTML=S.beneficios.map(b=>`
     <div class="benef-item">
-      <div class="benef-icon-wrap" onclick="openAdminLogin()">
+      <div class="benef-icon-wrap" >
         ${b.img?`<img src="${b.img}" alt="${b.line1}">`:`<span>${b.emoji}</span>`}
       </div>
       <p class="benef-text">${b.line1}<strong>${b.line2}</strong></p>
