@@ -658,7 +658,7 @@ img{max-width:100%;height:auto}
 <div class="sec-wrapper" style="display:none;background:#fff;padding-top:1.5rem;padding-bottom:2rem" id="cardapio">
   <div class="sec-inner">
     <h2 class="sec-title" id="menuCategoryTitle" style="margin-bottom:1rem">Cardápio</h2>
-    <div class="prod-grid" id="prodGrid"><div class="prod-empty" ><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Adicionar produto</div></div>
+    <div class="prod-grid" id="prodGrid"><div class="prod-empty" ><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>Nenhum produto disponível</div></div>
   </div>
 </div>
 
@@ -715,7 +715,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
           <div class="b3-title">Vai Brasil</div>
           
         </div>
-      </div><div class="b3-empty" >+ Adicionar banner</div></div>
+      </div></div>
   </div>
 </div>
 
@@ -1212,21 +1212,6 @@ async function replaceDataUrls(obj, path){
   }
   return obj;
 }
-async function syncToSupabase(){
-  if(!supabaseClient || _syncing) return;
-  _syncing = true;
-  try{
-    await replaceDataUrls(S, 'landing');
-    try{localStorage.setItem('stjones4',JSON.stringify(S));}catch(e){}
-    const { error } = await supabaseClient.from('site_content').upsert({
-      id: 'landing',
-      content: S,
-      updated_at: new Date().toISOString()
-    });
-    if(error) console.error('Erro ao salvar conteúdo no Supabase:', error);
-  }catch(e){ console.error('Falha ao sincronizar com Supabase:', e); }
-  _syncing = false;
-}
 async function loadFromSupabase(){
   if(!supabaseClient) return;
   try{
@@ -1239,18 +1224,7 @@ async function loadFromSupabase(){
     }
   }catch(e){ console.error('Falha ao carregar Supabase:', e); }
 }
-function save(){
-  try{localStorage.setItem('stjones4',JSON.stringify(S));}catch(e){}
-  clearTimeout(_syncTimer);
-  _syncTimer = setTimeout(syncToSupabase, 350);
-}
-function toast(m='Salvo!'){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
-
-// ─── DRAWER ──────────────────────────────────────────────────────────────────
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerOverlay').classList.add('open');document.body.style.overflow='hidden';}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open');document.body.style.overflow='';}
-
-// ─── ADMIN ───────────────────────────────────────────────────────────────────
+function save(){}
 function openAdminLogin(){location.href='/admin';}
 const adminTitles={
   visibilidade:['Exibição','Escolha o que aparece no site'],
@@ -1651,7 +1625,7 @@ function renderBanners(){
           ${b.sub?`<div class="b3-sub">${b.sub}</div>`:''}
         </div>
       </div>`
-    :`<div class="b3-empty" >+ Adicionar banner</div>`
+    :``
   ).join('');
 }
 
