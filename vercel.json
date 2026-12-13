@@ -36,6 +36,10 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/na-midia",
+      "destination": "/na-midia.html"
     }
   ]
 }
