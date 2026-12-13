@@ -1175,6 +1175,8 @@ let _editCatId=null;
 const SUPABASE_URL = 'https://tdlkqcxrgqplijukblvr.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRkbGtxY3hyZ3FwbGlqdWtibHZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3NzQxMzUsImV4cCI6MjA5MzM1MDEzNX0.FkPxsdxk87ZjVYpF-mwPQMlyDAaUnnvfswfe9c87kwI';
 const SUPABASE_BUCKET = 'site-images';
+function optimizedImage(src,width){try{const u=new URL(src);if(u.protocol!=='https:'||u.search||u.hash||u.port||u.username||u.password||!(/\.(png|jpe?g|webp)$/i.test(u.pathname)))return src;const ok=(u.hostname==='tdlkqcxrgqplijukblvr.supabase.co'&&u.pathname.startsWith('/storage/v1/object/public/site-images/'))||(u.hostname==='pyqybgbkjgygzihecseu.supabase.co'&&u.pathname.startsWith('/storage/v1/object/public/menu-images/'));return ok?'/_vercel/image?url='+encodeURIComponent(u.href)+'&w='+width+'&q=85':src;}catch{return src;}}
+function setOptimizedImage(el,src,width){el.onerror=function(){this.onerror=null;this.src=src;};el.src=optimizedImage(src,width);}
 const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let _syncTimer = null;
 let _syncing = false;
@@ -1598,7 +1600,7 @@ function applyHero(){
   if(S.hero.btn2) setLastText(document.getElementById('heroBtn2El'), S.hero.btn2);
   if(S.hero.bg){
     var bg=document.getElementById('heroBgImg');
-    if(bg){bg.src=S.hero.bg;bg.style.display='block';}
+    if(bg){setOptimizedImage(bg,S.hero.bg,window.innerWidth<=800?800:1920);bg.style.display='block';}
     var fb=document.getElementById('heroFallback');
     if(fb) fb.style.display='none';
   }
@@ -1667,7 +1669,7 @@ function renderProdutos(cat='Todos'){
   }
   g.innerHTML=f.map(p=>`
     <div class="prod-card${p.soldOut===true?' prod-sold-out':''}">
-      <div class="prod-img-w">${p.soldOut===true?'<span class="prod-sold-out-tag">Esgotado</span>':''}${p.img?`<img loading="lazy" decoding="async" src="${faqEscape(p.img)}" alt="${faqEscape(p.nome)}">`:'🍔'}</div>
+      <div class="prod-img-w">${p.soldOut===true?'<span class="prod-sold-out-tag">Esgotado</span>':''}${p.img?`<img loading="lazy" decoding="async" src="${faqEscape(optimizedImage(p.img,800))}" data-original="${faqEscape(p.img)}" onerror="this.onerror=null;this.src=this.dataset.original" alt="${faqEscape(p.nome)}">`:'🍔'}</div>
       <div class="prod-info">
         <div class="prod-cat">${p.cat}</div>
         <div class="prod-name">${p.nome}</div>
@@ -1703,7 +1705,7 @@ function applyBrand(){
   if(bt&&S.brand.title) bt.textContent=S.brand.title;
   if(bd&&S.brand.desc) bd.textContent=S.brand.desc;
   const wrap=document.getElementById('brandImgWrap');
-  if(S.brand.img){wrap.innerHTML=`<img loading="lazy" decoding="async" src="${S.brand.img}" alt="ST. JONES">`;}
+  if(S.brand.img){wrap.innerHTML=`<img loading="lazy" decoding="async" src="${faqEscape(optimizedImage(S.brand.img,1200))}" data-original="${faqEscape(S.brand.img)}" onerror="this.onerror=null;this.src=this.dataset.original" alt="ST. JONES">`;}
 }
 
 function applyCta(){
@@ -1782,7 +1784,7 @@ function saveLogoFooter(){
 function applyLogo(){
   if(!S.logo) return;
   var navLogo=document.getElementById('navLogoImg');
-  if(navLogo) navLogo.src=S.logo;
+  if(navLogo) setOptimizedImage(navLogo,S.logo,320);
   var loginLogo=document.getElementById('loginLogoImg');
   if(loginLogo) loginLogo.src=S.logo;
   var prev=document.getElementById('logoPreviewNav');
@@ -1792,7 +1794,7 @@ function applyLogo(){
 function applyLogoFooter(){
   if(!S.logoFooter) return;
   var footerLogo=document.querySelector('.footer-logo-img');
-  if(footerLogo) footerLogo.src=S.logoFooter;
+  if(footerLogo) setOptimizedImage(footerLogo,S.logoFooter,320);
   var prev=document.getElementById('logoPreviewFooter');
   if(prev) prev.src=S.logoFooter;
 }
