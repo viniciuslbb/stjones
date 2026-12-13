@@ -1711,7 +1711,7 @@ function closeDrawer(){document.getElementById('drawer').classList.remove('open'
 
 // ─── ADMIN ───────────────────────────────────────────────────────────────────
 function openAdminLogin(){document.getElementById('loginOverlay').classList.add('open');setTimeout(()=>document.getElementById('loginPass').focus(),100);}
-async function doLogin(){const email=document.getElementById('loginEmail').value.trim();const password=document.getElementById('loginPass').value;const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){document.getElementById('loginErr').style.display='block';return;}document.getElementById('loginOverlay').classList.remove('open');document.getElementById('loginPass').value='';document.getElementById('adminOverlay').classList.add('open');renderAdmin();}
+async function doLogin(){const email=document.getElementById('loginEmail').value.trim();const password=document.getElementById('loginPass').value;const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error||data?.user?.app_metadata?.site_admin!==true){await supabaseClient.auth.signOut();document.getElementById('loginErr').style.display='block';return;}document.getElementById('loginOverlay').classList.remove('open');document.getElementById('loginPass').value='';document.getElementById('adminOverlay').classList.add('open');renderAdmin();}
 function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');renderSite();
 }
 const adminTitles={
