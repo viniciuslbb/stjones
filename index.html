@@ -550,7 +550,7 @@ img{max-width:100%;height:auto}
 <!-- DRAWER -->
 <div class="drawer" id="drawer">
   <div class="drawer-header">
-    <button class="drawer-close" onclick="closeDrawer()">
+    <button class="drawer-close" aria-label="Fechar menu" onclick="closeDrawer()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 6L6 18M6 6l12 12"></path></svg>
     </button>
   </div>
@@ -588,7 +588,7 @@ img{max-width:100%;height:auto}
 <header class="topnav">
   <div class="topnav-row1">
     <div class="topnav-left">
-      <button class="hbg-btn" onclick="openDrawer()">
+      <button class="hbg-btn" aria-label="Abrir menu" onclick="openDrawer()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="26" height="26"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
       </button>
       <img class="topnav-logo" id="navLogoImg" src="./index_files/1777796657915-2sizzw65q4i.png" alt="St. Jones" onclick="scrollTo(0,0)">
@@ -602,7 +602,7 @@ img{max-width:100%;height:auto}
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <img id="heroBgImg" class="hero-bg" src="./index_files/1778130706494-j4om10ilii.png" alt="" style="display: block;">
+  <img fetchpriority="high" id="heroBgImg" class="hero-bg" src="./index_files/1778130706494-j4om10ilii.png" alt="" style="display: block;">
   <div class="hero-bg" id="heroFallback" style="background: linear-gradient(135deg, rgb(13, 47, 82) 0%, rgb(26, 115, 200) 100%); display: none;"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
@@ -692,7 +692,7 @@ Sem exagero. Só acerto.
 
 Osasco, Vila Mariana e Tatuapé.</p>
       </div>
-      <div class="brand-img-wrap" id="brandImgWrap"><img src="./index_files/1778130905412-wutk7jps7y.png" alt="brand"></div>
+      <div class="brand-img-wrap" id="brandImgWrap"><img loading="lazy" decoding="async" src="./index_files/1778130905412-wutk7jps7y.png" alt="ST. JONES"></div>
     </div>
   </div>
 </div>
@@ -838,7 +838,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
       <!-- OSASCO -->
       <div class="loja-card" style="padding:0;overflow:hidden;border-radius:12px;border:1px solid var(--gray-light);background:#fff;display:flex;flex-direction:column">
         <div style="width:100%;height:150px;overflow:hidden;position:relative;border-radius:0">
-          <iframe src="https://www.google.com/maps?q=Av+Pau+Brasil+264+Cidade+das+Flores+Osasco+SP&output=embed" width="100%" height="150" class="map-frame" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe title="Mapa ST. JONES Osasco" src="https://www.google.com/maps?q=Av+Pau+Brasil+264+Cidade+das+Flores+Osasco+SP&output=embed" width="100%" height="150" class="map-frame" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <a href="https://www.google.com/maps/search/Av+Pau+Brasil+264+Cidade+das+Flores+Osasco+SP" target="_blank" style="position:absolute;bottom:8px;right:8px;background:white;color:var(--blue);font-size:.65rem;font-weight:700;padding:.25rem .6rem;border-radius:6px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.15);letter-spacing:.04em">
             Abrir Maps ↗
           </a>
@@ -866,7 +866,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
       <!-- VILA MARIANA -->
       <div class="loja-card" style="padding:0;overflow:hidden;border-radius:12px;border:1px solid var(--gray-light);background:#fff;display:flex;flex-direction:column">
         <div style="width:100%;height:150px;overflow:hidden;position:relative;border-radius:0">
-          <iframe src="https://www.google.com/maps?q=Rua+Franca+Pinto+193+Vila+Mariana+Sao+Paulo+SP&output=embed" width="100%" height="150" class="map-frame" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe title="Mapa ST. JONES Vila Mariana" src="https://www.google.com/maps?q=Rua+Franca+Pinto+193+Vila+Mariana+Sao+Paulo+SP&output=embed" width="100%" height="150" class="map-frame" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <a href="https://www.google.com/maps/search/Rua+Franca+Pinto+193+Vila+Mariana+Sao+Paulo+SP" target="_blank" style="position:absolute;bottom:8px;right:8px;background:white;color:var(--blue);font-size:.65rem;font-weight:700;padding:.25rem .6rem;border-radius:6px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.15);letter-spacing:.04em">
             Abrir Maps ↗
           </a>
@@ -894,7 +894,7 @@ Osasco, Vila Mariana e Tatuapé.</p>
       <!-- TATUAPÉ -->
       <div class="loja-card" style="padding:0;overflow:hidden;border-radius:12px;border:1px solid var(--gray-light);background:#fff;display:flex;flex-direction:column">
         <div style="width:100%;height:150px;overflow:hidden;position:relative;border-radius:0">
-          <iframe src="https://www.google.com/maps?q=Rua+Coelho+Lisboa+501+Tatuape+Sao+Paulo+SP&output=embed" width="100%" height="150" class="map-frame" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe title="Mapa ST. JONES Tatuapé" src="https://www.google.com/maps?q=Rua+Coelho+Lisboa+501+Tatuape+Sao+Paulo+SP&output=embed" width="100%" height="150" class="map-frame" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <a href="https://www.google.com/maps/search/Rua+Coelho+Lisboa+501+Tatuape+Sao+Paulo+SP" target="_blank" style="position:absolute;bottom:8px;right:8px;background:white;color:var(--blue);font-size:.65rem;font-weight:700;padding:.25rem .6rem;border-radius:6px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.15);letter-spacing:.04em">
             Abrir Maps ↗
           </a>
@@ -1667,7 +1667,7 @@ function renderProdutos(cat='Todos'){
   }
   g.innerHTML=f.map(p=>`
     <div class="prod-card${p.soldOut===true?' prod-sold-out':''}">
-      <div class="prod-img-w">${p.soldOut===true?'<span class="prod-sold-out-tag">Esgotado</span>':''}${p.img?`<img src="${faqEscape(p.img)}" alt="${faqEscape(p.nome)}">`:'🍔'}</div>
+      <div class="prod-img-w">${p.soldOut===true?'<span class="prod-sold-out-tag">Esgotado</span>':''}${p.img?`<img loading="lazy" decoding="async" src="${faqEscape(p.img)}" alt="${faqEscape(p.nome)}">`:'🍔'}</div>
       <div class="prod-info">
         <div class="prod-cat">${p.cat}</div>
         <div class="prod-name">${p.nome}</div>
@@ -1703,7 +1703,7 @@ function applyBrand(){
   if(bt&&S.brand.title) bt.textContent=S.brand.title;
   if(bd&&S.brand.desc) bd.textContent=S.brand.desc;
   const wrap=document.getElementById('brandImgWrap');
-  if(S.brand.img){wrap.innerHTML=`<img src="${S.brand.img}" alt="brand">`;}
+  if(S.brand.img){wrap.innerHTML=`<img loading="lazy" decoding="async" src="${S.brand.img}" alt="ST. JONES">`;}
 }
 
 function applyCta(){
