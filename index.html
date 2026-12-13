@@ -1175,7 +1175,7 @@ let _editCatId=null;
 const SUPABASE_URL = 'https://tdlkqcxrgqplijukblvr.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRkbGtxY3hyZ3FwbGlqdWtibHZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3NzQxMzUsImV4cCI6MjA5MzM1MDEzNX0.FkPxsdxk87ZjVYpF-mwPQMlyDAaUnnvfswfe9c87kwI';
 const SUPABASE_BUCKET = 'site-images';
-function optimizedImage(src,width){try{const u=new URL(src);if(u.protocol!=='https:'||u.search||u.hash||u.port||u.username||u.password||!(/\.(png|jpe?g|webp)$/i.test(u.pathname)))return src;const ok=(u.hostname==='tdlkqcxrgqplijukblvr.supabase.co'&&u.pathname.startsWith('/storage/v1/object/public/site-images/'))||(u.hostname==='pyqybgbkjgygzihecseu.supabase.co'&&u.pathname.startsWith('/storage/v1/object/public/menu-images/'));return ok?'/_vercel/image?url='+encodeURIComponent(u.href)+'&w='+width+'&q=85':src;}catch{return src;}}
+function optimizedImage(src,width){try{const u=new URL(src);if(u.protocol!=='https:'||u.search||u.hash||u.port||u.username||u.password||!(/\.(png|jpe?g|webp)$/i.test(u.pathname)))return src;const ok=(u.hostname==='tdlkqcxrgqplijukblvr.supabase.co'&&u.pathname.startsWith('/storage/v1/object/public/site-images/'))||(u.hostname==='pyqybgbkjgygzihecseu.supabase.co'&&u.pathname.startsWith('/storage/v1/object/public/menu-images/'));return ok?'/_vercel/image?url='+encodeURIComponent(u.href)+'&w='+width+'&q='+(width===320?100:width===800?95:90):src;}catch{return src;}}
 function setOptimizedImage(el,src,width){el.onerror=function(){this.onerror=null;this.src=src;};el.src=optimizedImage(src,width);}
 const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let _syncTimer = null;
