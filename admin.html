@@ -1645,8 +1645,22 @@ function extFromDataUrl(v){
 }
 async function uploadDataUrlToSupabase(dataUrl, pathPrefix){
   if(!supabaseClient || !isDataUrl(dataUrl)) return dataUrl;
-  const ext = extFromDataUrl(dataUrl);
-  const blob = await (await fetch(dataUrl)).blob();
+  let ext = extFromDataUrl(dataUrl);
+  let blob = await (await fetch(dataUrl)).blob();
+  if (/^image\/(png|jpeg|jpg|webp)$/i.test(blob.type)) {
+    try {
+      const img = new Image();
+      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=dataUrl;});
+      const limit = /logo/i.test(pathPrefix || '') ? 1000 : 1920;
+      const scale = Math.min(1,limit/Math.max(img.naturalWidth,img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1,Math.round(img.naturalWidth*scale));
+      canvas.height = Math.max(1,Math.round(img.naturalHeight*scale));
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const converted = await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.92));
+      if(converted && converted.type==='image/webp' && converted.size<blob.size){blob=converted;ext='webp';}
+    } catch(e){console.warn('Conversão local indisponível; mantendo original.',e);}
+  }
   const fileName = (pathPrefix || 'site') + '/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.' + ext;
   const { error } = await supabaseClient.storage.from(SUPABASE_BUCKET).upload(fileName, blob, {
     cacheControl: '3600',
