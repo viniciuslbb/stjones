@@ -608,7 +608,7 @@ img{max-width:100%;height:auto}
         <p>Painel admin</p>
         <strong>St. Jones</strong>
       </div>
-      <div class="admin-sidebar-menu">
+      <div class="admin-sidebar-menu"><button class="admin-tab" onclick="optimizeExistingSiteImages(this)">Otimizar 3 imagens aprovadas</button>
         <button class="admin-tab" onclick="swTab('visibilidade',this)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           Exibição
@@ -1670,6 +1670,48 @@ async function uploadDataUrlToSupabase(dataUrl, pathPrefix){
   if(error){ console.error('Erro upload Supabase:', error); return dataUrl; }
   const { data } = supabaseClient.storage.from(SUPABASE_BUCKET).getPublicUrl(fileName);
   return data.publicUrl;
+}
+async function optimizeExistingSiteImages(btn){
+  if(!confirm('Converter as três imagens aprovadas? Os originais serão mantidos.'))return;
+  btn.disabled=true;
+  try{
+    const {data:auth}=await supabaseClient.auth.getUser();
+    if(auth?.user?.app_metadata?.site_admin!==true)throw Error('Entre como administrador.');
+    const {data:row,error}=await supabaseClient.from('site_content').select('content,updated_at').eq('id','landing').single();
+    if(error)throw error;
+    const next=JSON.parse(JSON.stringify(row.content));
+    const prefix=SUPABASE_URL+'/storage/v1/object/public/site-images/';
+    const paths=['landing-hero-bg/1778139138794-vl424hccgn.png','landing-brand-img/1778139156184-kkv7enbzs8o.png','landing-logo/1777796657915-2sizzw65q4i.png'];
+    const changes=new Map();
+    const serialized=JSON.stringify(next);
+    for(const path of paths){
+      const url=prefix+path;
+      if(!serialized.includes(url))continue;
+      const response=await fetch(url);if(!response.ok)throw Error('Falha ao baixar '+path);
+      const original=await response.blob();
+      const img=new Image();const objectUrl=URL.createObjectURL(original);
+      try{
+        img.src=objectUrl;await img.decode();
+        const limit=path.includes('logo')?1000:1920;
+        const scale=Math.min(1,limit/Math.max(img.naturalWidth,img.naturalHeight));
+        const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        const b=await new Promise(resolve=>c.toBlob(resolve,'image/webp',.92));
+        if(!b||b.type!=='image/webp'||b.size>=original.size)continue;
+        const name='optimized/'+path.replace(/\.png$/i,'.webp');
+        const {error:uploadError}=await supabaseClient.storage.from(SUPABASE_BUCKET).upload(name,b,{cacheControl:'86400',upsert:true,contentType:'image/webp'});
+        if(uploadError)throw uploadError;
+        const publicUrl=prefix+name;
+        const check=await fetch(publicUrl,{cache:'reload'});if(!check.ok)throw Error('Falha ao verificar imagem');
+        const verified=await check.blob();if(verified.size!==b.size)throw Error('Tamanho inesperado');
+        changes.set(url,publicUrl);
+      }finally{URL.revokeObjectURL(objectUrl);}
+    }
+    if(!changes.size){alert('Nenhuma das três imagens precisa ser substituída.');return;}
+    function replace(v){if(typeof v==='string')return changes.get(v)||v;if(Array.isArray(v))return v.map(replace);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,replace(x)]));return v;}
+    const {data:saved,error:saveError}=await supabaseClient.from('site_content').update({content:replace(next),updated_at:new Date().toISOString()}).eq('id','landing').eq('updated_at',row.updated_at).select('id');
+    if(saveError||!saved?.length)throw Error(saveError?.message||'Conteúdo mudou durante o teste; tente novamente.');
+    await loadFromSupabase();renderAdmin();alert(changes.size+' imagens substituídas. Originais preservados.');
+  }catch(e){alert('Não foi possível concluir: '+e.message);}finally{btn.disabled=false;}
 }
 async function replaceDataUrls(obj, path){
   if(Array.isArray(obj)){
