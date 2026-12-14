@@ -1,0 +1,10 @@
+(function(){
+const id='G-J3EB3WRN83',key='sj_analytics_consent';
+let active=false;
+function start(){if(active)return;active=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(s);}
+function read(){try{return localStorage.getItem(key)}catch{return null}}
+function save(v){try{localStorage.setItem(key,v)}catch{}}
+window.sjEvent=function(name,params){if(active&&read()!=='no')window.gtag('event',name,params||{})};
+function init(){if(read()==='yes')start();const box=document.createElement('div');box.style.cssText='position:fixed;bottom:90px;left:12px;right:12px;max-width:460px;margin:auto;background:white;color:#222;padding:16px;border:1px solid #ddd;border-radius:12px;box-shadow:0 4px 20px #0003;z-index:490;font:14px/1.5 system-ui';box.innerHTML='<strong>Privacidade</strong><p>Podemos usar cookies de análise para entender como você utiliza nosso site. Você pode recusar sem afetar seus pedidos.</p><button type="button" data-choice="yes">Aceitar análise</button> <button type="button" data-choice="no">Recusar</button>';box.querySelectorAll('button').forEach(b=>{b.style.cssText='padding:10px;border:1px solid #123b65;border-radius:8px;background:white;color:#123b65;font:inherit;cursor:pointer';b.onclick=()=>{const v=b.dataset.choice;save(v);box.remove();if(v==='yes')start();else if(active){window['ga-disable-'+id]=true;location.reload()}}});const settings=document.createElement('button');settings.type='button';settings.textContent='Preferências de privacidade';settings.style.cssText='display:block;margin:12px auto 90px;padding:8px;background:white;color:#123b65;border:1px solid #ddd;border-radius:6px';settings.onclick=()=>document.body.append(box);document.body.append(settings);if(!read())document.body.append(box);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
