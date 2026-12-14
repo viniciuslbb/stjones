@@ -657,6 +657,29 @@ img{max-width:100%;height:auto}
     </button></div>
 </div>
 
+<section id="favoritos-casa" class="sec-wrapper" aria-labelledby="favoritos-title" style="background:#f5f5f5">
+<style>
+.fav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:760px;margin:1.2rem auto}
+.fav-card{background:#fff;border:1px solid var(--gray-light);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.fav-card img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.fav-copy{padding:1rem;display:flex;flex-direction:column;flex:1;gap:.5rem}
+.fav-copy h3{color:var(--blue-dark);font-size:1.3rem;margin:0}
+.fav-copy p{font-size:.95rem;line-height:1.5;margin:0}
+.fav-link{color:var(--blue-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:auto;display:inline-block;padding:.5rem 0}
+.fav-intro,.fav-footer{text-align:center;max-width:760px;margin:auto}
+.fav-footer a{display:inline-block;margin:.4rem .6rem;color:var(--blue-dark);font-weight:700;text-decoration:underline}
+@media(max-width:480px){.fav-grid{gap:.65rem}.fav-copy{padding:.75rem}.fav-copy p{font-size:.85rem}.fav-copy h3{font-size:1.15rem}}
+</style>
+<div class="sec-inner">
+<div class="fav-intro"><p style="color:var(--blue-dark);font-weight:700;font-size:.8rem;letter-spacing:.08em">OS FAVORITOS DA CASA</p><h2 class="sec-title" id="favoritos-title">Dois clássicos. Uma só identidade.</h2><p>Carne de produção própria, molhos secretos e muito sabor.</p></div>
+<div class="fav-grid">
+<article class="fav-card"><img src="https://pyqybgbkjgygzihecseu.supabase.co/storage/v1/object/public/menu-images/a0000000-0000-0000-0000-000000000001/c9bb7968-29e6-4cb3-bf44-733cbca62f35/products/8332ddbd-86d9-431e-a97d-14051615e825/cover-1787251526524.png" alt="Hambúrguer Bubby da ST. JONES" width="400" height="400" loading="lazy" decoding="async"><div class="fav-copy"><h3>Bubby</h3><p><strong>O simples bem feito.</strong></p><p>Nosso clássico cheeseburger. A essência da ST. JONES.</p><a class="fav-link" href="/blog/hamburguer-artesanal.html#bubby">Conheça o Bubby</a></div></article>
+<article class="fav-card"><img src="https://pyqybgbkjgygzihecseu.supabase.co/storage/v1/object/public/menu-images/a0000000-0000-0000-0000-000000000001/c9bb7968-29e6-4cb3-bf44-733cbca62f35/products/3ad60a39-d471-4b0e-97d0-5b1861ddef35/cover-1787251649056.png" alt="Hambúrguer Whoops da ST. JONES" width="400" height="400" loading="lazy" decoding="async"><div class="fav-copy"><h3>Whoops</h3><p><strong>O segredo está no molho.</strong></p><p>Carne artesanal, queijo, salada e nosso molho secreto.</p><a class="fav-link" href="/blog/hamburguer-artesanal.html#whoops">Conheça o Whoops</a></div></article>
+</div>
+<div class="fav-footer"><p><strong>A receita é nossa. O prazer é seu.</strong></p><a href="/blog/cardapio.html">Ver cardápio completo</a><a href="/blog/nossa-historia.html">Conheça nossa história</a></div>
+</div>
+</section>
+
 <!-- CARDÁPIO -->
 <div class="sec-wrapper" style="display:none;background:#fff;padding-top:1.5rem;padding-bottom:2rem" id="cardapio">
   <div class="sec-inner">
