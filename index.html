@@ -2596,10 +2596,10 @@ function enviarFranquia(){
 <style>
 #order-float{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:450;background:#0d5aa7;color:white;border:0;border-radius:40px;padding:15px 28px;font:700 16px system-ui;box-shadow:0 5px 22px #0004;white-space:nowrap;cursor:pointer}
 body{padding-bottom:85px}
-#order-choice{border:0;border-radius:16px;padding:24px;width:min(90vw,380px);box-sizing:border-box;color:#292929;font:16px system-ui}
+#order-choice{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:16px;padding:24px;width:min(90vw,380px);box-sizing:border-box;color:#292929;font:16px system-ui}
 #order-choice::backdrop{background:#0008}
 #order-choice a{display:block;padding:12px;margin:8px 0;border:1px solid #0d5aa7;border-radius:8px;color:#0d5aa7;text-decoration:none;font-weight:700}
-#order-choice button{font:inherit;cursor:pointer}
+#order-choice button{font:inherit;cursor:pointer}#order-choice h2{margin:0 0 8px;text-align:center}#order-status{margin:0 0 16px;text-align:center;line-height:1.4}#order-choice form button{display:block;width:100%;padding:10px;margin-top:14px;border:0;border-radius:8px;background:#f1f3f5;color:#444;font-weight:600}
 </style>
 <button id="order-float" type="button">Faça seu pedido →</button>
 <dialog id="order-choice" aria-labelledby="order-heading"><h2 id="order-heading">Escolha sua loja</h2><p id="order-status" role="status">Encontre a unidade mais próxima ou escolha abaixo.</p><button id="order-locate" type="button" style="background:#0d5aa7;color:white;border:0;border-radius:8px;padding:12px;width:100%">Usar minha localização</button><a href="https://oia.99app.com/dlp9/d2SqsU?area=BR">Osasco</a><a href="https://oia.99app.com/dlp9/fTVDRQ?area=BR">Vila Mariana</a><a href="https://oia.99app.com/dlp9/4lgV8X?area=BR">Tatuapé</a><form method="dialog"><button>Fechar</button></form></dialog>
