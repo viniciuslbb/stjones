@@ -544,7 +544,7 @@ img{max-width:100%;height:auto}
 @media(min-width:768px){.brand-reputation{padding:18px 16px}.brand-reputation-item{padding:4px 24px}.brand-reputation-award-title{font-size:15px}.brand-reputation-count{font-size:15px}.brand-reputation-source,.brand-reputation-link{font-size:12px}}
 .unavailable-link{color:inherit;font-size:inherit;opacity:.75;cursor:default}
 </style>
-</head>
+<script defer src="/analytics.js"></script></head>
 <body>
 
 <div class="toast" id="toast">Salvo!</div>
@@ -2607,11 +2607,11 @@ body{padding-bottom:85px}
 (function(){
 const stores=[{name:'Osasco',lat:-23.5362634,lon:-46.8080581},{name:'Vila Mariana',lat:-23.5861309,lon:-46.6384668},{name:'Tatuapé',lat:-23.548631,lon:-46.5717745}];
 const dialog=document.getElementById('order-choice'),status=document.getElementById('order-status'),locate=document.getElementById('order-locate'),links=Array.from(dialog.querySelectorAll('a'));
-let request=0;
-document.getElementById('order-float').addEventListener('click',()=>{dialog.showModal();});
+links.forEach((a,i)=>a.addEventListener('click',()=>window.sjEvent?.('order_redirect',{store:stores[i].name,method:'manual'})));let request=0;
+document.getElementById('order-float').addEventListener('click',()=>{window.sjEvent?.('order_open');dialog.showModal();});
 dialog.addEventListener('close',()=>{request++;locate.disabled=false;status.textContent='Encontre a unidade mais próxima ou escolha abaixo.';});
 locate.addEventListener('click',()=>{
-if(!navigator.geolocation){status.textContent='Localização indisponível. Escolha sua loja abaixo.';return;}
+window.sjEvent?.('order_location_click');if(!navigator.geolocation){status.textContent='Localização indisponível. Escolha sua loja abaixo.';return;}
 const token=++request;locate.disabled=true;status.textContent='Buscando a loja mais próxima…';
 navigator.geolocation.getCurrentPosition(p=>{
 if(token!==request||!dialog.open)return;
@@ -2621,7 +2621,7 @@ const ranked=stores.map((s,i)=>{const a=Math.sin((s.lat-lat)*rad/2)**2+Math.cos(
 const best=ranked[0];
 if(p.coords.accuracy>2000||best.d>15||(ranked[1].d-best.d)*1000<2*p.coords.accuracy){status.textContent='Não foi possível indicar uma loja com segurança. Escolha abaixo.';return;}
 status.textContent='Unidade mais próxima: '+stores[best.i].name+'. Confira a entrega na 99Food.';
-links[best.i].focus();location.assign(links[best.i].href);
+window.sjEvent?.('order_redirect',{store:stores[best.i].name,method:'automatic'});links[best.i].focus();location.assign(links[best.i].href);
 },()=>{if(token!==request)return;locate.disabled=false;status.textContent='Localização indisponível. Escolha sua loja abaixo.';},{enableHighAccuracy:false,timeout:8000,maximumAge:60000});
 });
 })();
