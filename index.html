@@ -2593,4 +2593,37 @@ function enviarFranquia(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMaps);else initMaps();
 })();
 </script>
+<style>
+#order-float{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:450;background:#0d5aa7;color:white;border:0;border-radius:40px;padding:15px 28px;font:700 16px system-ui;box-shadow:0 5px 22px #0004;white-space:nowrap;cursor:pointer}
+body{padding-bottom:85px}
+#order-choice{border:0;border-radius:16px;padding:24px;width:min(90vw,380px);box-sizing:border-box;color:#292929;font:16px system-ui}
+#order-choice::backdrop{background:#0008}
+#order-choice a{display:block;padding:12px;margin:8px 0;border:1px solid #0d5aa7;border-radius:8px;color:#0d5aa7;text-decoration:none;font-weight:700}
+#order-choice button{font:inherit;cursor:pointer}
+</style>
+<button id="order-float" type="button">Faça seu pedido →</button>
+<dialog id="order-choice" aria-labelledby="order-heading"><h2 id="order-heading">Escolha sua loja</h2><p id="order-status" role="status">Encontre a unidade mais próxima ou escolha abaixo.</p><button id="order-locate" type="button" style="background:#0d5aa7;color:white;border:0;border-radius:8px;padding:12px;width:100%">Usar minha localização</button><a href="https://oia.99app.com/dlp9/d2SqsU?area=BR">Osasco</a><a href="https://oia.99app.com/dlp9/fTVDRQ?area=BR">Vila Mariana</a><a href="https://oia.99app.com/dlp9/4lgV8X?area=BR">Tatuapé</a><form method="dialog"><button>Fechar</button></form></dialog>
+<script>
+(function(){
+const stores=[{name:'Osasco',lat:-23.5362634,lon:-46.8080581},{name:'Vila Mariana',lat:-23.5861309,lon:-46.6384668},{name:'Tatuapé',lat:-23.548631,lon:-46.5717745}];
+const dialog=document.getElementById('order-choice'),status=document.getElementById('order-status'),locate=document.getElementById('order-locate'),links=Array.from(dialog.querySelectorAll('a'));
+let request=0;
+document.getElementById('order-float').addEventListener('click',()=>{dialog.showModal();});
+dialog.addEventListener('close',()=>{request++;locate.disabled=false;status.textContent='Encontre a unidade mais próxima ou escolha abaixo.';});
+locate.addEventListener('click',()=>{
+if(!navigator.geolocation){status.textContent='Localização indisponível. Escolha sua loja abaixo.';return;}
+const token=++request;locate.disabled=true;status.textContent='Buscando a loja mais próxima…';
+navigator.geolocation.getCurrentPosition(p=>{
+if(token!==request||!dialog.open)return;
+locate.disabled=false;
+const rad=Math.PI/180,lat=p.coords.latitude,lon=p.coords.longitude;
+const ranked=stores.map((s,i)=>{const a=Math.sin((s.lat-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(s.lat*rad)*Math.sin((s.lon-lon)*rad/2)**2;return {i,d:12742*Math.asin(Math.sqrt(Math.min(1,a)))};}).sort((a,b)=>a.d-b.d);
+const best=ranked[0];
+if(p.coords.accuracy>2000||best.d>15||(ranked[1].d-best.d)*1000<2*p.coords.accuracy){status.textContent='Não foi possível indicar uma loja com segurança. Escolha abaixo.';return;}
+status.textContent='Unidade mais próxima: '+stores[best.i].name+'. Confira a entrega na 99Food.';
+links[best.i].focus();location.assign(links[best.i].href);
+},()=>{if(token!==request)return;locate.disabled=false;status.textContent='Localização indisponível. Escolha sua loja abaixo.';},{enableHighAccuracy:false,timeout:8000,maximumAge:60000});
+});
+})();
+</script>
 </body></html>
