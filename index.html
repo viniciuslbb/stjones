@@ -544,7 +544,44 @@ img{max-width:100%;height:auto}
 @media(min-width:768px){.brand-reputation{padding:18px 16px}.brand-reputation-item{padding:4px 24px}.brand-reputation-award-title{font-size:15px}.brand-reputation-count{font-size:15px}.brand-reputation-source,.brand-reputation-link{font-size:12px}}
 .unavailable-link{color:inherit;font-size:inherit;opacity:.75;cursor:default}
 </style>
-<script defer src="/analytics.js"></script></head>
+<script defer src="/analytics.js?v=footer2"></script><style>
+body:has(.sj-footer){padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+.sj-footer{background:#f7faff;color:#173d65;border-top:1px solid #dce6ef;padding:32px clamp(20px,5vw,56px) 24px}
+.sj-footer .footer-top{grid-template-columns:minmax(190px,1.2fr) 1fr 1fr minmax(180px,1fr);gap:32px;padding-bottom:24px;border-color:#dce6ef}
+.sj-footer-brand{display:flex;align-items:center;gap:12px;align-self:start;text-decoration:none;color:#15589b;min-width:0}
+.sj-footer-brand .footer-logo-img{height:52px;max-width:75px;width:auto;margin:0;object-fit:contain}
+.sj-footer-brand strong{display:block;white-space:nowrap;font-size:1.1rem;letter-spacing:.06em;font-weight:850;line-height:1.25}
+.sj-footer-brand small{display:block;font-size:.68rem;color:#58718a;white-space:nowrap;margin-top:4px}
+.sj-footer .fcol-title{font-size:.8rem;color:#174e83;font-weight:800;letter-spacing:.075em;margin-bottom:9px}
+.sj-footer .fcol ul{gap:0;padding:0;margin:0}
+.sj-footer .fcol ul li a,.sj-footer-contact-link{color:#466078;font-size:.86rem;line-height:1.35;text-decoration:none;display:flex;align-items:center;min-height:32px}
+.sj-footer .fcol ul li a:hover,.sj-footer-contact-link:hover{color:#0d5aa7;text-decoration:underline}
+.sj-footer-phone{display:flex;align-items:center;gap:7px;color:#174e83;font-size:.92rem;font-weight:750;text-decoration:none;min-height:32px;white-space:nowrap}
+.sj-footer .social-row{margin-top:8px;gap:7px}
+.sj-footer .soc-btn{background:#e6eef7;color:#174e83;width:36px;height:36px}
+.sj-footer .soc-btn:hover{background:#d0e2f2}
+.sj-footer .footer-bottom{margin-top:14px;gap:10px}
+.sj-footer .footer-bottom p,.sj-footer .footer-bottom-links a{color:#65798d;font-size:.72rem;line-height:1.5}
+.sj-footer .footer-bottom-links{gap:16px;align-items:center;flex-wrap:wrap}
+.sj-footer a:focus-visible,.sj-footer button:focus-visible{outline:2px solid #0d5aa7;outline-offset:3px}
+.sj-footer #footer-privacy-settings button{all:unset;display:inline-flex;align-items:center;min-height:32px;font:inherit;font-size:.72rem;color:#65798d;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){
+.sj-footer{padding:24px 20px 22px}
+.sj-footer .footer-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:20px;padding-bottom:20px}
+.sj-footer-brand{grid-column:1/-1;justify-self:center;justify-content:center;gap:10px;width:100%;padding-bottom:17px;border-bottom:1px solid #dce6ef}
+.sj-footer-brand .footer-logo-img{height:46px}
+.sj-footer .fcol-title{margin-bottom:6px}
+.sj-footer .fcol ul li a{min-height:32px}
+.sj-footer-contact{grid-column:1/-1;border-top:1px solid #dce6ef;padding-top:16px;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+.sj-footer-contact .fcol-title{grid-column:1/-1}
+.sj-footer-phone{grid-column:1;grid-row:2}
+.sj-footer-contact-link{grid-column:1;grid-row:3}
+.sj-footer-contact .social-row{grid-column:2;grid-row:2/4;margin:0}
+.sj-footer .footer-bottom{align-items:center;text-align:center;justify-content:center;flex-direction:column;gap:5px}
+.sj-footer .footer-bottom-links{justify-content:center;gap:18px}
+}
+@media(min-width:761px) and (max-width:1000px){.sj-footer .footer-top{grid-template-columns:minmax(160px,1fr) 1fr 1fr;gap:24px}.sj-footer-contact{grid-column:1/-1;display:flex;align-items:center;gap:20px}.sj-footer-contact .fcol-title,.sj-footer-contact .social-row{margin:0}}
+</style></head>
 <body>
 
 <div class="toast" id="toast">Salvo!</div>
@@ -1107,49 +1144,45 @@ setInterval(checkLojas, 60 * 1000);
 </div>
 
 <!-- FOOTER -->
-<footer class="site-footer">
+<footer class="site-footer sj-footer">
   <div class="footer-top">
-    <div>
-      <img loading="lazy" decoding="async" class="footer-logo-img" src="./index_files/1777796659229-5r4hliuklzi.png" alt="St. Jones">
-
-    </div>
+    <a class="sj-footer-brand" href="/" aria-label="ST. JONES, página inicial">
+      <img loading="lazy" decoding="async" class="footer-logo-img" src="./index_files/1777796659229-5r4hliuklzi.png" alt="">
+      <span><strong>ST. JONES</strong><small>Simplesmente Simples</small></span>
+    </a>
     <div class="fcol">
-      <p class="fcol-title"><a href="/blog/nossa-historia.html" style="color:inherit;text-decoration:none">Quem Somos</a></p>
+      <p class="fcol-title">Explore</p>
       <ul>
-        <li><a href="#lojas">Restaurantes</a></li>
-        <li><a href="/blog/nossa-historia.html">Institucional</a></li>
+        <li><a href="/blog/cardapio.html">Cardápio</a></li>
+        <li><a href="/blog/hamburguer-artesanal.html">Nossos burgers</a></li>
+        <li><a href="#promos">Promoções</a></li>
+        <li><a href="/blog/index.html">Blog</a></li>
+        <li><a href="/blog/nossa-historia.html">Quem somos</a></li>
         <li><a href="/contato.html" onclick="if(typeof openFranquiasModal==='function'){openFranquiasModal();return false;}">Franquias</a></li>
       </ul>
     </div>
     <div class="fcol">
-      <p class="fcol-title">Descubra</p>
+      <p class="fcol-title">Nossas lojas</p>
       <ul>
-        <li><a href="/blog/index.html">Blog ST. JONES</a></li>
-        <li><a href="/blog/osasco.html">Hamburgueria em Osasco</a></li>
-        <li><a href="/blog/vila-mariana.html">Hamburgueria na Vila Mariana</a></li>
-        <li><a href="/blog/tatuape.html">Hamburgueria no Tatuapé</a></li>
-        <li><a href="/blog/hamburguer-artesanal.html">Conheça nossos burgers</a></li>
-        <li><a href="#lojas">Nossas Lojas</a></li>
-        <li><a href="/blog/cardapio.html">Cardápio</a></li>
-        <li><a href="#promos">Promoções</a></li>
-        <li><a href="/contato.html">Contato</a></li>
+        <li><a href="/blog/osasco.html" aria-label="Hamburgueria em Osasco">Osasco</a></li>
+        <li><a href="/blog/vila-mariana.html" aria-label="Hamburgueria na Vila Mariana">Vila Mariana</a></li>
+        <li><a href="/blog/tatuape.html" aria-label="Hamburgueria no Tatuapé">Tatuapé</a></li>
+        <li><a href="#lojas">Todas as unidades</a></li>
       </ul>
     </div>
-    <div class="fcol">
+    <div class="fcol sj-footer-contact">
       <p class="fcol-title">Contato</p>
-      <a href="tel:+551136954650" style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:700;color:var(--black);text-decoration:none;margin-bottom:.6rem">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.11 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+      <a class="sj-footer-phone" href="tel:+551136954650">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.11 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
         (11) 3695-4650
       </a>
-      <p style="font-size:.8rem;color:var(--gray-mid);line-height:1.6;margin-bottom:.5rem">Siga-nas nas redes sociais</p>
-      <div class="social-row" id="footerSocialRow2" style="margin-top:.3rem"><a href="https://www.instagram.com/st.jones_" target="_blank" class="soc-btn" title="Instagram"><img src="./index_files/1777797212924-h5q3ajzl1i.png" alt="Instagram da ST. JONES" style="width:18px;height:18px;object-fit:contain"></a></div>
+      <a class="sj-footer-contact-link" href="/contato.html">Fale com a gente</a>
+      <div class="social-row" id="footerSocialRow2"><a href="https://www.instagram.com/st.jones_" target="_blank" rel="noopener noreferrer" class="soc-btn" title="Instagram" aria-label="Instagram"><img src="./index_files/1777797212924-h5q3ajzl1i.png" alt="" style="width:18px;height:18px;object-fit:contain"></a></div>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 St. Jones Foods. All rights reserved.</p>
-    <div class="footer-bottom-links">
-      <a href="/na-midia">Na mídia</a>
-    </div>
+    <p>© 2026 ST. JONES Foods. Todos os direitos reservados.</p>
+    <div class="footer-bottom-links"><a href="/na-midia">Na mídia</a><span id="footer-privacy-settings"></span></div>
   </div>
 </footer>
 
