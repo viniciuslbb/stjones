@@ -2031,17 +2031,40 @@ function saveSocial(){
 
 function applySociais(){
   var sociais = getSociais();
-  var visiveis = sociais.filter(function(s){return s.visible!==false;});
-  var markup = visiveis.map(function(s){
-    var label = s.name.substring(0,2).toLowerCase();
-    var inner = s.icon
-      ? '<img src="'+s.icon+'" alt="" style="width:18px;height:18px;object-fit:contain">'
-      : label;
-    return '<a href="'+(s.url||'#')+'" target="_blank" class="soc-btn" title="'+s.name+'">'+inner+'</a>';
-  }).join('');
-  var r1 = document.getElementById('footerSocialRow');
   var r2 = document.getElementById('footerSocialRow2');
-  if(r2) r2.innerHTML = markup;
+  if(!r2) return;
+  var links = [];
+  sociais.filter(function(s){return s.visible!==false;}).forEach(function(s){
+    var name = String(s.name||'').trim();
+    if(!name) return;
+    var url;
+    try { url = new URL(String(s.url||'')); } catch(e) { url = null; }
+    var isInstagram = /instagram/i.test(name);
+    var valid = url && url.protocol==='https:' && !url.username && !url.password && url.pathname.replace(/\/+$/,'')!=='';
+    if(!valid && isInstagram) {
+      url = new URL('https://www.instagram.com/st.jones_');
+      valid = true;
+    }
+    if(!valid) return;
+    var a = document.createElement('a');
+    a.href = url.href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'soc-btn';
+    a.title = name;
+    a.setAttribute('aria-label',name);
+    if(s.icon) {
+      var img = document.createElement('img');
+      img.src = s.icon;
+      img.alt = '';
+      img.style.cssText = 'width:18px;height:18px;object-fit:contain';
+      a.appendChild(img);
+    } else {
+      a.textContent = name.substring(0,2).toLowerCase();
+    }
+    links.push(a);
+  });
+  r2.replaceChildren.apply(r2,links);
 }
 
 function savePopupQuemSomos(){
