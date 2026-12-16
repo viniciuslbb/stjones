@@ -1114,13 +1114,11 @@ setInterval(checkLojas, 60 * 1000);
 
     </div>
     <div class="fcol">
-      <p class="fcol-title" style="cursor:pointer" onclick="openPopup(&#39;popupQuemSomos&#39;)">Quem Somos</p>
+      <p class="fcol-title"><a href="/blog/nossa-historia.html" style="color:inherit;text-decoration:none">Quem Somos</a></p>
       <ul>
-        <li><a href="#" onclick="openPopup(&#39;popupRestaurantes&#39;);return false">Restaurantes</a></li>
-        <li><a href="#" onclick="openPopup(&#39;popupQuemSomos&#39;);return false">Institucional</a></li>
-        <li><a href="#" onclick="openFranquiasModal();return false">Franquias</a></li>
-        <li><span class="unavailable-link" title="Ainda indisponível">Trabalhe Conosco</span></li>
-        <li><span class="unavailable-link" title="Ainda indisponível">Privacidade</span></li>
+        <li><a href="#lojas">Restaurantes</a></li>
+        <li><a href="/blog/nossa-historia.html">Institucional</a></li>
+        <li><a href="/contato.html" onclick="if(typeof openFranquiasModal==='function'){openFranquiasModal();return false;}">Franquias</a></li>
       </ul>
     </div>
     <div class="fcol">
@@ -1130,11 +1128,11 @@ setInterval(checkLojas, 60 * 1000);
         <li><a href="/blog/osasco.html">Hamburgueria em Osasco</a></li>
         <li><a href="/blog/vila-mariana.html">Hamburgueria na Vila Mariana</a></li>
         <li><a href="/blog/tatuape.html">Hamburgueria no Tatuapé</a></li>
-        <li><a href="/blog/cardapio.html">Conheça nossos burgers</a></li>
+        <li><a href="/blog/hamburguer-artesanal.html">Conheça nossos burgers</a></li>
         <li><a href="#lojas">Nossas Lojas</a></li>
-        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="/blog/cardapio.html">Cardápio</a></li>
         <li><a href="#promos">Promoções</a></li>
-        <li><a href="#" onclick="openPopup(&#39;popupContato&#39;);return false">Contato</a></li>
+        <li><a href="/contato.html">Contato</a></li>
       </ul>
     </div>
     <div class="fcol">
@@ -1151,8 +1149,6 @@ setInterval(checkLojas, 60 * 1000);
     <p>© 2026 St. Jones Foods. All rights reserved.</p>
     <div class="footer-bottom-links">
       <a href="/na-midia">Na mídia</a>
-      <span class="unavailable-link" title="Ainda indisponível">Privacidade</span>
-      <span class="unavailable-link" title="Ainda indisponível">Termos e Condições</span>
     </div>
   </div>
 </footer>
