@@ -50,5 +50,27 @@
       "source": "/na-midia",
       "destination": "/na-midia.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/index2.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index3.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/na-midia.html",
+      "destination": "/na-midia",
+      "permanent": true
+    }
   ]
 }

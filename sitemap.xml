@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stjones.com.br/</loc></url>
+  <url><loc>https://stjones.com.br/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://stjones.com.br/blog/index.html</loc></url>
-  <url><loc>https://stjones.com.br/blog/osasco.html</loc></url>
-  <url><loc>https://stjones.com.br/blog/vila-mariana.html</loc></url>
+  <url><loc>https://stjones.com.br/blog/osasco.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://stjones.com.br/blog/vila-mariana.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://stjones.com.br/blog/vegetarianos.html</loc></url>
   <url><loc>https://stjones.com.br/blog/nossa-historia.html</loc></url>
   <url><loc>https://stjones.com.br/blog/como-pedir.html</loc></url>
   <url><loc>https://stjones.com.br/blog/cardapio.html</loc></url>
-  <url><loc>https://stjones.com.br/blog/tatuape.html</loc></url>
+  <url><loc>https://stjones.com.br/blog/tatuape.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://stjones.com.br/blog/melhor-hamburgueria-osasco.html</loc></url>
   <url><loc>https://stjones.com.br/na-midia</loc></url>
   <url><loc>https://stjones.com.br/blog/hamburguer-artesanal.html</loc></url>
+  <url><loc>https://stjones.com.br/contato.html</loc></url>
 </urlset>
